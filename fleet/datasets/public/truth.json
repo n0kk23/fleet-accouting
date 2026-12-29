@@ -1,0 +1,5945 @@
+{
+ "dataset": "public",
+ "seed": 2025,
+ "period": {
+  "dataset": "public",
+  "period_start": "2025-01-01",
+  "period_end": "2025-12-31"
+ },
+ "records": {
+  "vehicles": 50,
+  "drivers": 70,
+  "fuel_norms": 6,
+  "waybills": 8038,
+  "fuel_records": 5810,
+  "maintenance": 192
+ },
+ "import": {
+  "vehicles": {
+   "total": 59,
+   "accepted": 50,
+   "rejected": 7,
+   "skipped": 2,
+   "errors": [
+    {
+     "row": 9,
+     "field": "plate",
+     "code": "REQUIRED_FIELD_MISSING"
+    },
+    {
+     "row": 10,
+     "field": "plate",
+     "code": "UNIQUE_VIOLATION"
+    },
+    {
+     "row": 23,
+     "field": "vehicle_id",
+     "code": "INVALID_FORMAT"
+    },
+    {
+     "row": 35,
+     "field": "year",
+     "code": "INVALID_VALUE"
+    },
+    {
+     "row": 36,
+     "field": "type",
+     "code": "INVALID_VALUE"
+    },
+    {
+     "row": 44,
+     "field": "last_service_odometer_km",
+     "code": "CROSS_FIELD_VIOLATION"
+    },
+    {
+     "row": 60,
+     "field": null,
+     "code": "PARSE_ERROR"
+    }
+   ]
+  },
+  "drivers": {
+   "total": 77,
+   "accepted": 70,
+   "rejected": 5,
+   "skipped": 2,
+   "errors": [
+    {
+     "row": 36,
+     "field": "license_number",
+     "code": "UNIQUE_VIOLATION"
+    },
+    {
+     "row": 58,
+     "field": "full_name",
+     "code": "REQUIRED_FIELD_MISSING"
+    },
+    {
+     "row": 61,
+     "field": "license_number",
+     "code": "INVALID_FORMAT"
+    },
+    {
+     "row": 68,
+     "field": "license_categories",
+     "code": "INVALID_VALUE"
+    },
+    {
+     "row": 77,
+     "field": "license_valid_until",
+     "code": "INVALID_FORMAT"
+    }
+   ]
+  },
+  "fuel_norms": {
+   "total": 9,
+   "accepted": 6,
+   "rejected": 2,
+   "skipped": 1,
+   "errors": [
+    {
+     "row": 3,
+     "field": "coefficient",
+     "code": "INVALID_VALUE"
+    },
+    {
+     "row": 10,
+     "field": "season",
+     "code": "INVALID_VALUE"
+    }
+   ]
+  },
+  "waybills": {
+   "total": 8049,
+   "accepted": 8038,
+   "rejected": 8,
+   "skipped": 3,
+   "errors": [
+    {
+     "row": 1724,
+     "field": "odometer_end",
+     "code": "INVALID_VALUE"
+    },
+    {
+     "row": 2577,
+     "field": "driver_id",
+     "code": "REQUIRED_FIELD_MISSING"
+    },
+    {
+     "row": 3256,
+     "field": null,
+     "code": "PARSE_ERROR"
+    },
+    {
+     "row": 4021,
+     "field": "odometer_end",
+     "code": "CROSS_FIELD_VIOLATION"
+    },
+    {
+     "row": 5570,
+     "field": "departure_at",
+     "code": "INVALID_FORMAT"
+    },
+    {
+     "row": 5619,
+     "field": "return_at",
+     "code": "CROSS_FIELD_VIOLATION"
+    },
+    {
+     "row": 6684,
+     "field": "vehicle_id",
+     "code": "REFERENCE_NOT_FOUND"
+    },
+    {
+     "row": 7308,
+     "field": "driver_id",
+     "code": "REFERENCE_NOT_FOUND"
+    }
+   ]
+  },
+  "fuel_records": {
+   "total": 5816,
+   "accepted": 5810,
+   "rejected": 4,
+   "skipped": 2,
+   "errors": [
+    {
+     "row": 627,
+     "field": "liters",
+     "code": "INVALID_FORMAT"
+    },
+    {
+     "row": 736,
+     "field": "price_per_liter",
+     "code": "INVALID_FORMAT"
+    },
+    {
+     "row": 2791,
+     "field": "vehicle_id",
+     "code": "REFERENCE_NOT_FOUND"
+    },
+    {
+     "row": 5231,
+     "field": "liters",
+     "code": "INVALID_VALUE"
+    }
+   ]
+  },
+  "maintenance": {
+   "total": 198,
+   "accepted": 192,
+   "rejected": 4,
+   "skipped": 2,
+   "errors": [
+    {
+     "row": 38,
+     "field": "finished_at",
+     "code": "CROSS_FIELD_VIOLATION"
+    },
+    {
+     "row": 120,
+     "field": "type",
+     "code": "INVALID_VALUE"
+    },
+    {
+     "row": 168,
+     "field": "vehicle_id",
+     "code": "REFERENCE_NOT_FOUND"
+    },
+    {
+     "row": 183,
+     "field": "cost",
+     "code": "REQUIRED_FIELD_MISSING"
+    }
+   ]
+  }
+ },
+ "intents": [
+  {
+   "kind": "VEHICLE_IN_MAINTENANCE",
+   "expect_violation": true,
+   "subject_id": "WB-007092",
+   "related_id": "M-00167",
+   "vehicle_id": "V-001",
+   "driver_id": "D-016",
+   "note": "trip during repair"
+  },
+  {
+   "kind": "VEHICLE_IN_MAINTENANCE",
+   "expect_violation": true,
+   "subject_id": "WB-007648",
+   "related_id": "M-00180",
+   "vehicle_id": "V-002",
+   "driver_id": "D-043",
+   "note": "trip during repair"
+  },
+  {
+   "kind": "MAINTENANCE_OVERDUE",
+   "expect_violation": true,
+   "subject_id": "V-004",
+   "related_id": null,
+   "vehicle_id": "V-004",
+   "driver_id": null,
+   "note": "episode 1, overrun 680 km; subject resolved by rules"
+  },
+  {
+   "kind": "ZERO_MILEAGE_TRIP",
+   "expect_violation": false,
+   "subject_id": "WB-002210",
+   "related_id": null,
+   "vehicle_id": "V-010",
+   "driver_id": "D-049",
+   "note": ""
+  },
+  {
+   "kind": "MAINTENANCE_OVERDUE",
+   "expect_violation": true,
+   "subject_id": "V-011",
+   "related_id": null,
+   "vehicle_id": "V-011",
+   "driver_id": null,
+   "note": "episode 0, overrun 2379 km; subject resolved by rules"
+  },
+  {
+   "kind": "VEHICLE_IN_MAINTENANCE",
+   "expect_violation": true,
+   "subject_id": "WB-007252",
+   "related_id": "M-00173",
+   "vehicle_id": "V-012",
+   "driver_id": "D-045",
+   "note": "trip during repair"
+  },
+  {
+   "kind": "MAINTENANCE_EXACT_BOUNDARY",
+   "expect_violation": false,
+   "subject_id": "V-013",
+   "related_id": null,
+   "vehicle_id": "V-013",
+   "driver_id": null,
+   "note": "one trip ends exactly at service interval"
+  },
+  {
+   "kind": "ZERO_MILEAGE_TRIP",
+   "expect_violation": false,
+   "subject_id": "WB-001084",
+   "related_id": null,
+   "vehicle_id": "V-015",
+   "driver_id": "D-012",
+   "note": ""
+  },
+  {
+   "kind": "MAINTENANCE_OVERDUE",
+   "expect_violation": true,
+   "subject_id": "V-018",
+   "related_id": null,
+   "vehicle_id": "V-018",
+   "driver_id": null,
+   "note": "episode 0, overrun 1010 km; subject resolved by rules"
+  },
+  {
+   "kind": "VEHICLE_IN_MAINTENANCE",
+   "expect_violation": true,
+   "subject_id": "WB-002976",
+   "related_id": "M-00063",
+   "vehicle_id": "V-019",
+   "driver_id": "D-006",
+   "note": "trip during repair"
+  },
+  {
+   "kind": "VEHICLE_IN_MAINTENANCE_TOUCH",
+   "expect_violation": false,
+   "subject_id": "WB-001846",
+   "related_id": "M-00030",
+   "vehicle_id": "V-021",
+   "driver_id": "D-040",
+   "note": "repair ends exactly at departure"
+  },
+  {
+   "kind": "MAINTENANCE_OVERDUE",
+   "expect_violation": true,
+   "subject_id": "V-024",
+   "related_id": null,
+   "vehicle_id": "V-024",
+   "driver_id": null,
+   "note": "episode 1, overrun 620 km; subject resolved by rules"
+  },
+  {
+   "kind": "ODOMETER_GAP",
+   "expect_violation": true,
+   "subject_id": "WB-002323",
+   "related_id": "WB-002256",
+   "vehicle_id": "V-039",
+   "driver_id": "D-021",
+   "note": "delta -75"
+  },
+  {
+   "kind": "ODOMETER_GAP",
+   "expect_violation": true,
+   "subject_id": "WB-002835",
+   "related_id": "WB-002791",
+   "vehicle_id": "V-041",
+   "driver_id": "D-044",
+   "note": "delta -78"
+  },
+  {
+   "kind": "ODOMETER_GAP",
+   "expect_violation": true,
+   "subject_id": "WB-003065",
+   "related_id": "WB-003043",
+   "vehicle_id": "V-043",
+   "driver_id": "D-003",
+   "note": "delta 44"
+  },
+  {
+   "kind": "VEHICLE_IN_MAINTENANCE",
+   "expect_violation": true,
+   "subject_id": "WB-003114",
+   "related_id": "M-00071",
+   "vehicle_id": "V-046",
+   "driver_id": "D-051",
+   "note": "trip during repair"
+  },
+  {
+   "kind": "ODOMETER_GAP",
+   "expect_violation": true,
+   "subject_id": "WB-002564",
+   "related_id": "WB-002520",
+   "vehicle_id": "V-047",
+   "driver_id": "D-052",
+   "note": "delta 137"
+  },
+  {
+   "kind": "VEHICLE_DECOMMISSIONED",
+   "expect_violation": true,
+   "subject_id": "WB-000577",
+   "related_id": null,
+   "vehicle_id": "V-048",
+   "driver_id": "D-030",
+   "note": ""
+  },
+  {
+   "kind": "VEHICLE_DECOMMISSIONED",
+   "expect_violation": true,
+   "subject_id": "WB-003713",
+   "related_id": null,
+   "vehicle_id": "V-048",
+   "driver_id": "D-034",
+   "note": ""
+  },
+  {
+   "kind": "VEHICLE_DECOMMISSIONED",
+   "expect_violation": true,
+   "subject_id": "WB-005774",
+   "related_id": null,
+   "vehicle_id": "V-048",
+   "driver_id": "D-012",
+   "note": ""
+  },
+  {
+   "kind": "VEHICLE_DECOMMISSIONED",
+   "expect_violation": true,
+   "subject_id": "WB-007366",
+   "related_id": null,
+   "vehicle_id": "V-048",
+   "driver_id": "D-005",
+   "note": ""
+  },
+  {
+   "kind": "VEHICLE_DECOMMISSIONED",
+   "expect_violation": true,
+   "subject_id": "WB-000776",
+   "related_id": null,
+   "vehicle_id": "V-049",
+   "driver_id": "D-065",
+   "note": ""
+  },
+  {
+   "kind": "VEHICLE_DECOMMISSIONED",
+   "expect_violation": true,
+   "subject_id": "WB-004433",
+   "related_id": null,
+   "vehicle_id": "V-049",
+   "driver_id": "D-001",
+   "note": ""
+  },
+  {
+   "kind": "VEHICLE_OVERLAP_TOUCH",
+   "expect_violation": false,
+   "subject_id": "WB-005594",
+   "related_id": "WB-005566",
+   "vehicle_id": "V-014",
+   "driver_id": "D-029",
+   "note": "touching endpoints"
+  },
+  {
+   "kind": "VEHICLE_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-005347",
+   "related_id": "WB-005329",
+   "vehicle_id": "V-031",
+   "driver_id": "D-066",
+   "note": "one minute overlap"
+  },
+  {
+   "kind": "VEHICLE_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-003371",
+   "related_id": "WB-003361",
+   "vehicle_id": "V-011",
+   "driver_id": "D-042",
+   "note": "shifted departure"
+  },
+  {
+   "kind": "VEHICLE_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-006318",
+   "related_id": "WB-006302",
+   "vehicle_id": "V-021",
+   "driver_id": "D-040",
+   "note": "shifted departure"
+  },
+  {
+   "kind": "VEHICLE_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-001281",
+   "related_id": "WB-001258",
+   "vehicle_id": "V-037",
+   "driver_id": "D-001",
+   "note": "shifted departure"
+  },
+  {
+   "kind": "VEHICLE_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-004222",
+   "related_id": "WB-004194",
+   "vehicle_id": "V-009",
+   "driver_id": "D-037",
+   "note": "shifted departure"
+  },
+  {
+   "kind": "DRIVER_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-000416",
+   "related_id": "WB-000415",
+   "vehicle_id": "V-012",
+   "driver_id": "D-020",
+   "note": "same driver on two vehicles"
+  },
+  {
+   "kind": "DRIVER_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-005927",
+   "related_id": "WB-005907",
+   "vehicle_id": "V-033",
+   "driver_id": "D-041",
+   "note": "same driver on two vehicles"
+  },
+  {
+   "kind": "DRIVER_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-004988",
+   "related_id": "WB-004980",
+   "vehicle_id": "V-004",
+   "driver_id": "D-034",
+   "note": "same driver on two vehicles"
+  },
+  {
+   "kind": "DRIVER_OVERLAP",
+   "expect_violation": true,
+   "subject_id": "WB-004283",
+   "related_id": "WB-004282",
+   "vehicle_id": "V-001",
+   "driver_id": "D-026",
+   "note": "same driver on two vehicles"
+  },
+  {
+   "kind": "LICENSE_CATEGORY_MISMATCH",
+   "expect_violation": true,
+   "subject_id": "WB-007499",
+   "related_id": null,
+   "vehicle_id": "V-038",
+   "driver_id": "D-056",
+   "note": "required B, has C;D"
+  },
+  {
+   "kind": "LICENSE_CATEGORY_MISMATCH",
+   "expect_violation": true,
+   "subject_id": "WB-004232",
+   "related_id": null,
+   "vehicle_id": "V-011",
+   "driver_id": "D-036",
+   "note": "required D, has C"
+  },
+  {
+   "kind": "LICENSE_CATEGORY_MISMATCH",
+   "expect_violation": true,
+   "subject_id": "WB-004375",
+   "related_id": null,
+   "vehicle_id": "V-013",
+   "driver_id": "D-005",
+   "note": "required C, has B"
+  },
+  {
+   "kind": "LICENSE_CATEGORY_MISMATCH",
+   "expect_violation": true,
+   "subject_id": "WB-007005",
+   "related_id": null,
+   "vehicle_id": "V-039",
+   "driver_id": "D-010",
+   "note": "required C, has B"
+  },
+  {
+   "kind": "LICENSE_EXPIRES_ON_TRIP_DAY",
+   "expect_violation": false,
+   "subject_id": "WB-007980",
+   "related_id": null,
+   "vehicle_id": "V-038",
+   "driver_id": "D-023",
+   "note": "valid on the last day"
+  },
+  {
+   "kind": "LICENSE_EXPIRED",
+   "expect_violation": true,
+   "subject_id": "WB-006099",
+   "related_id": null,
+   "vehicle_id": "V-018",
+   "driver_id": "D-027",
+   "note": "valid until 2025-10-02"
+  },
+  {
+   "kind": "LICENSE_EXPIRED",
+   "expect_violation": true,
+   "subject_id": "WB-006529",
+   "related_id": null,
+   "vehicle_id": "V-023",
+   "driver_id": "D-027",
+   "note": "valid until 2025-10-02"
+  },
+  {
+   "kind": "LICENSE_EXPIRED",
+   "expect_violation": true,
+   "subject_id": "WB-007725",
+   "related_id": null,
+   "vehicle_id": "V-037",
+   "driver_id": "D-001",
+   "note": "valid until 2025-12-15"
+  },
+  {
+   "kind": "LICENSE_EXPIRED",
+   "expect_violation": true,
+   "subject_id": "WB-007754",
+   "related_id": null,
+   "vehicle_id": "V-037",
+   "driver_id": "D-001",
+   "note": "valid until 2025-12-15"
+  },
+  {
+   "kind": "FUEL_OVERRUN",
+   "expect_violation": true,
+   "subject_id": "V-005/2025-02",
+   "related_id": null,
+   "vehicle_id": "V-005",
+   "driver_id": null,
+   "note": "norm 100.28, actual 122.79"
+  },
+  {
+   "kind": "FUEL_OVERRUN",
+   "expect_violation": true,
+   "subject_id": "V-012/2025-08",
+   "related_id": null,
+   "vehicle_id": "V-012",
+   "driver_id": null,
+   "note": "norm 151.45, actual 190.24"
+  },
+  {
+   "kind": "FUEL_OVERRUN",
+   "expect_violation": true,
+   "subject_id": "V-015/2025-10",
+   "related_id": null,
+   "vehicle_id": "V-015",
+   "driver_id": null,
+   "note": "norm 1687.95, actual 2010.27"
+  },
+  {
+   "kind": "FUEL_OVERRUN",
+   "expect_violation": true,
+   "subject_id": "V-047/2025-05",
+   "related_id": null,
+   "vehicle_id": "V-047",
+   "driver_id": null,
+   "note": "norm 813.12, actual 1008.89"
+  },
+  {
+   "kind": "FUEL_OVERRUN",
+   "expect_violation": true,
+   "subject_id": "V-012/2025-12",
+   "related_id": null,
+   "vehicle_id": "V-012",
+   "driver_id": null,
+   "note": "fuel without trips"
+  }
+ ],
+ "violation_counts": {
+  "DRIVER_OVERLAP": 4,
+  "FUEL_OVERRUN": 5,
+  "LICENSE_CATEGORY_MISMATCH": 4,
+  "LICENSE_EXPIRED": 4,
+  "MAINTENANCE_OVERDUE": 4,
+  "ODOMETER_GAP": 4,
+  "VEHICLE_DECOMMISSIONED": 6,
+  "VEHICLE_IN_MAINTENANCE": 5,
+  "VEHICLE_OVERLAP": 5
+ },
+ "expected_violations": [
+  {
+   "type": "DRIVER_OVERLAP",
+   "occurred_at": "2025-01-19T08:35:00",
+   "vehicle_id": "V-012",
+   "driver_id": "D-020",
+   "subject_type": "waybill",
+   "subject_id": "WB-000416",
+   "related_id": "WB-000415",
+   "details": {
+    "related_departure_at": "2025-01-19T07:10:00",
+    "related_return_at": "2025-01-19T18:05:00"
+   }
+  },
+  {
+   "type": "VEHICLE_DECOMMISSIONED",
+   "occurred_at": "2025-01-26T08:35:00",
+   "vehicle_id": "V-048",
+   "driver_id": "D-030",
+   "subject_type": "waybill",
+   "subject_id": "WB-000577",
+   "related_id": null,
+   "details": {}
+  },
+  {
+   "type": "FUEL_OVERRUN",
+   "occurred_at": "2025-02-01T00:00:00",
+   "vehicle_id": "V-005",
+   "driver_id": null,
+   "subject_type": "vehicle_month",
+   "subject_id": "V-005",
+   "related_id": null,
+   "details": {
+    "year": 2025,
+    "month": 2,
+    "mileage_km": 1036,
+    "norm_liters": 100.28,
+    "actual_liters": 122.79,
+    "deviation_pct": 22.4
+   }
+  },
+  {
+   "type": "VEHICLE_DECOMMISSIONED",
+   "occurred_at": "2025-02-04T07:15:00",
+   "vehicle_id": "V-049",
+   "driver_id": "D-065",
+   "subject_type": "waybill",
+   "subject_id": "WB-000776",
+   "related_id": null,
+   "details": {}
+  },
+  {
+   "type": "VEHICLE_OVERLAP",
+   "occurred_at": "2025-02-26T12:50:00",
+   "vehicle_id": "V-037",
+   "driver_id": "D-001",
+   "subject_type": "waybill",
+   "subject_id": "WB-001281",
+   "related_id": "WB-001258",
+   "details": {
+    "related_departure_at": "2025-02-26T06:15:00",
+    "related_return_at": "2025-02-26T13:50:00"
+   }
+  },
+  {
+   "type": "MAINTENANCE_OVERDUE",
+   "occurred_at": "2025-04-05T07:05:00",
+   "vehicle_id": "V-018",
+   "driver_id": "D-065",
+   "subject_type": "waybill",
+   "subject_id": "WB-002101",
+   "related_id": null,
+   "details": {
+    "service_odometer": 42709,
+    "odometer_end": 52780,
+    "km_since_service": 10071,
+    "service_interval_km": 10000
+   }
+  },
+  {
+   "type": "ODOMETER_GAP",
+   "occurred_at": "2025-04-15T08:05:00",
+   "vehicle_id": "V-039",
+   "driver_id": "D-021",
+   "subject_type": "waybill",
+   "subject_id": "WB-002323",
+   "related_id": "WB-002256",
+   "details": {
+    "expected": 341758,
+    "actual": 341683,
+    "delta": -75
+   }
+  },
+  {
+   "type": "ODOMETER_GAP",
+   "occurred_at": "2025-04-25T07:40:00",
+   "vehicle_id": "V-047",
+   "driver_id": "D-052",
+   "subject_type": "waybill",
+   "subject_id": "WB-002564",
+   "related_id": "WB-002520",
+   "details": {
+    "expected": 349446,
+    "actual": 349583,
+    "delta": 137
+   }
+  },
+  {
+   "type": "FUEL_OVERRUN",
+   "occurred_at": "2025-05-01T00:00:00",
+   "vehicle_id": "V-047",
+   "driver_id": null,
+   "subject_type": "vehicle_month",
+   "subject_id": "V-047",
+   "related_id": null,
+   "details": {
+    "year": 2025,
+    "month": 5,
+    "mileage_km": 3520,
+    "norm_liters": 813.12,
+    "actual_liters": 1008.89,
+    "deviation_pct": 24.1
+   }
+  },
+  {
+   "type": "ODOMETER_GAP",
+   "occurred_at": "2025-05-07T09:00:00",
+   "vehicle_id": "V-041",
+   "driver_id": "D-044",
+   "subject_type": "waybill",
+   "subject_id": "WB-002835",
+   "related_id": "WB-002791",
+   "details": {
+    "expected": 43898,
+    "actual": 43820,
+    "delta": -78
+   }
+  },
+  {
+   "type": "VEHICLE_IN_MAINTENANCE",
+   "occurred_at": "2025-05-14T08:10:00",
+   "vehicle_id": "V-019",
+   "driver_id": "D-006",
+   "subject_type": "waybill",
+   "subject_id": "WB-002976",
+   "related_id": "M-00063",
+   "details": {
+    "maintenance_type": "repair",
+    "started_at": "2025-05-08T09:00:00",
+    "finished_at": "2025-05-16T18:00:00"
+   }
+  },
+  {
+   "type": "ODOMETER_GAP",
+   "occurred_at": "2025-05-19T07:05:00",
+   "vehicle_id": "V-043",
+   "driver_id": "D-003",
+   "subject_type": "waybill",
+   "subject_id": "WB-003065",
+   "related_id": "WB-003043",
+   "details": {
+    "expected": 428361,
+    "actual": 428405,
+    "delta": 44
+   }
+  },
+  {
+   "type": "VEHICLE_IN_MAINTENANCE",
+   "occurred_at": "2025-05-21T06:25:00",
+   "vehicle_id": "V-046",
+   "driver_id": "D-051",
+   "subject_type": "waybill",
+   "subject_id": "WB-003114",
+   "related_id": "M-00071",
+   "details": {
+    "maintenance_type": "repair",
+    "started_at": "2025-05-19T09:00:00",
+    "finished_at": "2025-05-22T18:00:00"
+   }
+  },
+  {
+   "type": "VEHICLE_OVERLAP",
+   "occurred_at": "2025-05-31T18:55:00",
+   "vehicle_id": "V-011",
+   "driver_id": "D-042",
+   "subject_type": "waybill",
+   "subject_id": "WB-003371",
+   "related_id": "WB-003361",
+   "details": {
+    "related_departure_at": "2025-05-31T07:45:00",
+    "related_return_at": "2025-05-31T19:55:00"
+   }
+  },
+  {
+   "type": "MAINTENANCE_OVERDUE",
+   "occurred_at": "2025-06-11T05:50:00",
+   "vehicle_id": "V-011",
+   "driver_id": "D-007",
+   "subject_type": "waybill",
+   "subject_id": "WB-003568",
+   "related_id": null,
+   "details": {
+    "service_odometer": 201315,
+    "odometer_end": 221495,
+    "km_since_service": 20180,
+    "service_interval_km": 20000
+   }
+  },
+  {
+   "type": "VEHICLE_DECOMMISSIONED",
+   "occurred_at": "2025-06-18T05:45:00",
+   "vehicle_id": "V-048",
+   "driver_id": "D-034",
+   "subject_type": "waybill",
+   "subject_id": "WB-003713",
+   "related_id": null,
+   "details": {}
+  },
+  {
+   "type": "VEHICLE_OVERLAP",
+   "occurred_at": "2025-07-09T15:20:00",
+   "vehicle_id": "V-009",
+   "driver_id": "D-037",
+   "subject_type": "waybill",
+   "subject_id": "WB-004222",
+   "related_id": "WB-004194",
+   "details": {
+    "related_departure_at": "2025-07-09T05:50:00",
+    "related_return_at": "2025-07-09T17:20:00"
+   }
+  },
+  {
+   "type": "LICENSE_CATEGORY_MISMATCH",
+   "occurred_at": "2025-07-10T07:35:00",
+   "vehicle_id": "V-011",
+   "driver_id": "D-036",
+   "subject_type": "waybill",
+   "subject_id": "WB-004232",
+   "related_id": null,
+   "details": {
+    "required": "D",
+    "driver_categories": [
+     "C"
+    ]
+   }
+  },
+  {
+   "type": "DRIVER_OVERLAP",
+   "occurred_at": "2025-07-13T08:30:00",
+   "vehicle_id": "V-001",
+   "driver_id": "D-026",
+   "subject_type": "waybill",
+   "subject_id": "WB-004283",
+   "related_id": "WB-004282",
+   "details": {
+    "related_departure_at": "2025-07-13T07:00:00",
+    "related_return_at": "2025-07-13T15:20:00"
+   }
+  },
+  {
+   "type": "MAINTENANCE_OVERDUE",
+   "occurred_at": "2025-07-15T06:45:00",
+   "vehicle_id": "V-004",
+   "driver_id": "D-050",
+   "subject_type": "waybill",
+   "subject_id": "WB-004324",
+   "related_id": null,
+   "details": {
+    "service_odometer": 138860,
+    "odometer_end": 148970,
+    "km_since_service": 10110,
+    "service_interval_km": 10000
+   }
+  },
+  {
+   "type": "LICENSE_CATEGORY_MISMATCH",
+   "occurred_at": "2025-07-17T06:10:00",
+   "vehicle_id": "V-013",
+   "driver_id": "D-005",
+   "subject_type": "waybill",
+   "subject_id": "WB-004375",
+   "related_id": null,
+   "details": {
+    "required": "C",
+    "driver_categories": [
+     "B"
+    ]
+   }
+  },
+  {
+   "type": "VEHICLE_DECOMMISSIONED",
+   "occurred_at": "2025-07-19T07:05:00",
+   "vehicle_id": "V-049",
+   "driver_id": "D-001",
+   "subject_type": "waybill",
+   "subject_id": "WB-004433",
+   "related_id": null,
+   "details": {}
+  },
+  {
+   "type": "FUEL_OVERRUN",
+   "occurred_at": "2025-08-01T00:00:00",
+   "vehicle_id": "V-012",
+   "driver_id": null,
+   "subject_type": "vehicle_month",
+   "subject_id": "V-012",
+   "related_id": null,
+   "details": {
+    "year": 2025,
+    "month": 8,
+    "mileage_km": 1803,
+    "norm_liters": 151.45,
+    "actual_liters": 190.24,
+    "deviation_pct": 25.6
+   }
+  },
+  {
+   "type": "DRIVER_OVERLAP",
+   "occurred_at": "2025-08-13T07:15:00",
+   "vehicle_id": "V-004",
+   "driver_id": "D-034",
+   "subject_type": "waybill",
+   "subject_id": "WB-004988",
+   "related_id": "WB-004980",
+   "details": {
+    "related_departure_at": "2025-08-13T06:25:00",
+    "related_return_at": "2025-08-13T14:25:00"
+   }
+  },
+  {
+   "type": "VEHICLE_OVERLAP",
+   "occurred_at": "2025-08-28T20:19:00",
+   "vehicle_id": "V-031",
+   "driver_id": "D-066",
+   "subject_type": "waybill",
+   "subject_id": "WB-005347",
+   "related_id": "WB-005329",
+   "details": {
+    "related_departure_at": "2025-08-28T07:20:00",
+    "related_return_at": "2025-08-28T20:20:00"
+   }
+  },
+  {
+   "type": "VEHICLE_DECOMMISSIONED",
+   "occurred_at": "2025-09-18T07:25:00",
+   "vehicle_id": "V-048",
+   "driver_id": "D-012",
+   "subject_type": "waybill",
+   "subject_id": "WB-005774",
+   "related_id": null,
+   "details": {}
+  },
+  {
+   "type": "MAINTENANCE_OVERDUE",
+   "occurred_at": "2025-09-23T07:35:00",
+   "vehicle_id": "V-024",
+   "driver_id": "D-028",
+   "subject_type": "waybill",
+   "subject_id": "WB-005866",
+   "related_id": null,
+   "details": {
+    "service_odometer": 204666,
+    "odometer_end": 224709,
+    "km_since_service": 20043,
+    "service_interval_km": 20000
+   }
+  },
+  {
+   "type": "DRIVER_OVERLAP",
+   "occurred_at": "2025-09-25T07:35:00",
+   "vehicle_id": "V-033",
+   "driver_id": "D-041",
+   "subject_type": "waybill",
+   "subject_id": "WB-005927",
+   "related_id": "WB-005907",
+   "details": {
+    "related_departure_at": "2025-09-25T05:35:00",
+    "related_return_at": "2025-09-25T15:05:00"
+   }
+  },
+  {
+   "type": "FUEL_OVERRUN",
+   "occurred_at": "2025-10-01T00:00:00",
+   "vehicle_id": "V-015",
+   "driver_id": null,
+   "subject_type": "vehicle_month",
+   "subject_id": "V-015",
+   "related_id": null,
+   "details": {
+    "year": 2025,
+    "month": 10,
+    "mileage_km": 4950,
+    "norm_liters": 1687.95,
+    "actual_liters": 2010.27,
+    "deviation_pct": 19.1
+   }
+  },
+  {
+   "type": "LICENSE_EXPIRED",
+   "occurred_at": "2025-10-03T08:00:00",
+   "vehicle_id": "V-018",
+   "driver_id": "D-027",
+   "subject_type": "waybill",
+   "subject_id": "WB-006099",
+   "related_id": null,
+   "details": {
+    "license_valid_until": "2025-10-02"
+   }
+  },
+  {
+   "type": "VEHICLE_OVERLAP",
+   "occurred_at": "2025-10-13T16:30:00",
+   "vehicle_id": "V-021",
+   "driver_id": "D-040",
+   "subject_type": "waybill",
+   "subject_id": "WB-006318",
+   "related_id": "WB-006302",
+   "details": {
+    "related_departure_at": "2025-10-13T07:45:00",
+    "related_return_at": "2025-10-13T19:30:00"
+   }
+  },
+  {
+   "type": "LICENSE_EXPIRED",
+   "occurred_at": "2025-10-22T08:55:00",
+   "vehicle_id": "V-023",
+   "driver_id": "D-027",
+   "subject_type": "waybill",
+   "subject_id": "WB-006529",
+   "related_id": null,
+   "details": {
+    "license_valid_until": "2025-10-02"
+   }
+  },
+  {
+   "type": "LICENSE_CATEGORY_MISMATCH",
+   "occurred_at": "2025-11-13T07:25:00",
+   "vehicle_id": "V-039",
+   "driver_id": "D-010",
+   "subject_type": "waybill",
+   "subject_id": "WB-007005",
+   "related_id": null,
+   "details": {
+    "required": "C",
+    "driver_categories": [
+     "B"
+    ]
+   }
+  },
+  {
+   "type": "VEHICLE_IN_MAINTENANCE",
+   "occurred_at": "2025-11-18T05:45:00",
+   "vehicle_id": "V-001",
+   "driver_id": "D-016",
+   "subject_type": "waybill",
+   "subject_id": "WB-007092",
+   "related_id": "M-00167",
+   "details": {
+    "maintenance_type": "repair",
+    "started_at": "2025-11-13T09:00:00",
+    "finished_at": "2025-11-22T18:00:00"
+   }
+  },
+  {
+   "type": "VEHICLE_IN_MAINTENANCE",
+   "occurred_at": "2025-11-24T07:55:00",
+   "vehicle_id": "V-012",
+   "driver_id": "D-045",
+   "subject_type": "waybill",
+   "subject_id": "WB-007252",
+   "related_id": "M-00173",
+   "details": {
+    "maintenance_type": "repair",
+    "started_at": "2025-11-22T09:00:00",
+    "finished_at": null
+   }
+  },
+  {
+   "type": "VEHICLE_DECOMMISSIONED",
+   "occurred_at": "2025-11-28T08:45:00",
+   "vehicle_id": "V-048",
+   "driver_id": "D-005",
+   "subject_type": "waybill",
+   "subject_id": "WB-007366",
+   "related_id": null,
+   "details": {}
+  },
+  {
+   "type": "FUEL_OVERRUN",
+   "occurred_at": "2025-12-01T00:00:00",
+   "vehicle_id": "V-012",
+   "driver_id": null,
+   "subject_type": "vehicle_month",
+   "subject_id": "V-012",
+   "related_id": null,
+   "details": {
+    "year": 2025,
+    "month": 12,
+    "mileage_km": 0,
+    "norm_liters": 0.0,
+    "actual_liters": 40.0,
+    "deviation_pct": null
+   }
+  },
+  {
+   "type": "LICENSE_CATEGORY_MISMATCH",
+   "occurred_at": "2025-12-04T08:50:00",
+   "vehicle_id": "V-038",
+   "driver_id": "D-056",
+   "subject_type": "waybill",
+   "subject_id": "WB-007499",
+   "related_id": null,
+   "details": {
+    "required": "B",
+    "driver_categories": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "type": "VEHICLE_IN_MAINTENANCE",
+   "occurred_at": "2025-12-12T06:20:00",
+   "vehicle_id": "V-002",
+   "driver_id": "D-043",
+   "subject_type": "waybill",
+   "subject_id": "WB-007648",
+   "related_id": "M-00180",
+   "details": {
+    "maintenance_type": "repair",
+    "started_at": "2025-12-07T09:00:00",
+    "finished_at": "2025-12-14T18:00:00"
+   }
+  },
+  {
+   "type": "LICENSE_EXPIRED",
+   "occurred_at": "2025-12-16T09:00:00",
+   "vehicle_id": "V-037",
+   "driver_id": "D-001",
+   "subject_type": "waybill",
+   "subject_id": "WB-007725",
+   "related_id": null,
+   "details": {
+    "license_valid_until": "2025-12-15"
+   }
+  },
+  {
+   "type": "LICENSE_EXPIRED",
+   "occurred_at": "2025-12-17T08:20:00",
+   "vehicle_id": "V-037",
+   "driver_id": "D-001",
+   "subject_type": "waybill",
+   "subject_id": "WB-007754",
+   "related_id": null,
+   "details": {
+    "license_valid_until": "2025-12-15"
+   }
+  }
+ ],
+ "expected_reports": [
+  {
+   "report": "fuel",
+   "params": {
+    "year": 2025,
+    "month": 1
+   },
+   "rows": [
+    {
+     "vehicle_id": "V-001",
+     "plate": "С818РО90",
+     "fuel_type": "diesel",
+     "mileage_km": 4754,
+     "norm_liters": 1852.92,
+     "actual_liters": 1814.65,
+     "deviation_liters": -38.27,
+     "deviation_pct": -2.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-002",
+     "plate": "К352КС99",
+     "fuel_type": "petrol",
+     "mileage_km": 2306,
+     "norm_liters": 200.39,
+     "actual_liters": 208.76,
+     "deviation_liters": 8.37,
+     "deviation_pct": 4.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-003",
+     "plate": "Е682МС150",
+     "fuel_type": "gas",
+     "mileage_km": 4413,
+     "norm_liters": 1689.96,
+     "actual_liters": 1700.07,
+     "deviation_liters": 10.11,
+     "deviation_pct": 0.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-004",
+     "plate": "Н526КМ99",
+     "fuel_type": "petrol",
+     "mileage_km": 2184,
+     "norm_liters": 211.41,
+     "actual_liters": 222.04,
+     "deviation_liters": 10.63,
+     "deviation_pct": 5.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-005",
+     "plate": "Е647РТ50",
+     "fuel_type": "petrol",
+     "mileage_km": 2517,
+     "norm_liters": 243.65,
+     "actual_liters": 241.48,
+     "deviation_liters": -2.17,
+     "deviation_pct": -0.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-006",
+     "plate": "У244ХН150",
+     "fuel_type": "petrol",
+     "mileage_km": 3386,
+     "norm_liters": 394.81,
+     "actual_liters": 386.58,
+     "deviation_liters": -8.23,
+     "deviation_pct": -2.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-007",
+     "plate": "К619РЕ77",
+     "fuel_type": "gas",
+     "mileage_km": 4468,
+     "norm_liters": 1104.71,
+     "actual_liters": 1121.06,
+     "deviation_liters": 16.35,
+     "deviation_pct": 1.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-008",
+     "plate": "Х731СН150",
+     "fuel_type": "diesel",
+     "mileage_km": 4539,
+     "norm_liters": 1586.11,
+     "actual_liters": 1576.71,
+     "deviation_liters": -9.4,
+     "deviation_pct": -0.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-009",
+     "plate": "Т437ТТ777",
+     "fuel_type": "gas",
+     "mileage_km": 4701,
+     "norm_liters": 1584.0,
+     "actual_liters": 1569.33,
+     "deviation_liters": -14.67,
+     "deviation_pct": -0.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-010",
+     "plate": "К756ЕР90",
+     "fuel_type": "gas",
+     "mileage_km": 3896,
+     "norm_liters": 1209.71,
+     "actual_liters": 1208.89,
+     "deviation_liters": -0.82,
+     "deviation_pct": -0.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-011",
+     "plate": "А951ТВ90",
+     "fuel_type": "diesel",
+     "mileage_km": 3274,
+     "norm_liters": 953.39,
+     "actual_liters": 995.97,
+     "deviation_liters": 42.58,
+     "deviation_pct": 4.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-012",
+     "plate": "У055УО99",
+     "fuel_type": "petrol",
+     "mileage_km": 3280,
+     "norm_liters": 303.07,
+     "actual_liters": 295.43,
+     "deviation_liters": -7.64,
+     "deviation_pct": -2.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-013",
+     "plate": "У923УУ77",
+     "fuel_type": "diesel",
+     "mileage_km": 3914,
+     "norm_liters": 1109.07,
+     "actual_liters": 1126.64,
+     "deviation_liters": 17.57,
+     "deviation_pct": 1.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-014",
+     "plate": "Н427АВ150",
+     "fuel_type": "diesel",
+     "mileage_km": 2700,
+     "norm_liters": 849.74,
+     "actual_liters": 854.18,
+     "deviation_liters": 4.44,
+     "deviation_pct": 0.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-015",
+     "plate": "Х375СА50",
+     "fuel_type": "diesel",
+     "mileage_km": 3285,
+     "norm_liters": 1254.61,
+     "actual_liters": 1246.58,
+     "deviation_liters": -8.03,
+     "deviation_pct": -0.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-016",
+     "plate": "Р001ХТ150",
+     "fuel_type": "diesel",
+     "mileage_km": 5077,
+     "norm_liters": 1899.2,
+     "actual_liters": 1874.0,
+     "deviation_liters": -25.2,
+     "deviation_pct": -1.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-017",
+     "plate": "А174ХН99",
+     "fuel_type": "petrol",
+     "mileage_km": 2108,
+     "norm_liters": 213.33,
+     "actual_liters": 209.25,
+     "deviation_liters": -4.08,
+     "deviation_pct": -1.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-018",
+     "plate": "М028УР777",
+     "fuel_type": "petrol",
+     "mileage_km": 2409,
+     "norm_liters": 288.84,
+     "actual_liters": 305.74,
+     "deviation_liters": 16.9,
+     "deviation_pct": 5.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-019",
+     "plate": "Е121УМ150",
+     "fuel_type": "diesel",
+     "mileage_km": 6203,
+     "norm_liters": 1785.47,
+     "actual_liters": 1720.74,
+     "deviation_liters": -64.73,
+     "deviation_pct": -3.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-020",
+     "plate": "К046СВ150",
+     "fuel_type": "petrol",
+     "mileage_km": 2275,
+     "norm_liters": 195.2,
+     "actual_liters": 188.8,
+     "deviation_liters": -6.4,
+     "deviation_pct": -3.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-021",
+     "plate": "Н904ЕМ150",
+     "fuel_type": "diesel",
+     "mileage_km": 4005,
+     "norm_liters": 1179.71,
+     "actual_liters": 1175.83,
+     "deviation_liters": -3.88,
+     "deviation_pct": -0.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-022",
+     "plate": "К157РТ99",
+     "fuel_type": "gas",
+     "mileage_km": 4760,
+     "norm_liters": 1434.19,
+     "actual_liters": 1385.14,
+     "deviation_liters": -49.05,
+     "deviation_pct": -3.4,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-023",
+     "plate": "Н208УН50",
+     "fuel_type": "petrol",
+     "mileage_km": 1966,
+     "norm_liters": 196.8,
+     "actual_liters": 192.29,
+     "deviation_liters": -4.51,
+     "deviation_pct": -2.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-024",
+     "plate": "Т224МС50",
+     "fuel_type": "diesel",
+     "mileage_km": 3239,
+     "norm_liters": 837.99,
+     "actual_liters": 876.96,
+     "deviation_liters": 38.97,
+     "deviation_pct": 4.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-025",
+     "plate": "У137ВУ50",
+     "fuel_type": "diesel",
+     "mileage_km": 3073,
+     "norm_liters": 881.09,
+     "actual_liters": 880.72,
+     "deviation_liters": -0.37,
+     "deviation_pct": -0.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-026",
+     "plate": "Р518ОР99",
+     "fuel_type": "diesel",
+     "mileage_km": 3956,
+     "norm_liters": 1174.14,
+     "actual_liters": 1205.16,
+     "deviation_liters": 31.02,
+     "deviation_pct": 2.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-027",
+     "plate": "В642УТ150",
+     "fuel_type": "petrol",
+     "mileage_km": 3602,
+     "norm_liters": 364.52,
+     "actual_liters": 365.75,
+     "deviation_liters": 1.23,
+     "deviation_pct": 0.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-028",
+     "plate": "У840МН50",
+     "fuel_type": "diesel",
+     "mileage_km": 3247,
+     "norm_liters": 1123.72,
+     "actual_liters": 1101.07,
+     "deviation_liters": -22.65,
+     "deviation_pct": -2.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-029",
+     "plate": "У136СХ99",
+     "fuel_type": "diesel",
+     "mileage_km": 5397,
+     "norm_liters": 2206.29,
+     "actual_liters": 2172.88,
+     "deviation_liters": -33.41,
+     "deviation_pct": -1.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-030",
+     "plate": "В964РХ50",
+     "fuel_type": "gas",
+     "mileage_km": 4355,
+     "norm_liters": 1487.45,
+     "actual_liters": 1469.04,
+     "deviation_liters": -18.41,
+     "deviation_pct": -1.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-031",
+     "plate": "Н187ХС777",
+     "fuel_type": "diesel",
+     "mileage_km": 4576,
+     "norm_liters": 1547.79,
+     "actual_liters": 1619.41,
+     "deviation_liters": 71.62,
+     "deviation_pct": 4.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-032",
+     "plate": "У660АО77",
+     "fuel_type": "petrol",
+     "mileage_km": 1864,
+     "norm_liters": 145.58,
+     "actual_liters": 148.78,
+     "deviation_liters": 3.2,
+     "deviation_pct": 2.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-033",
+     "plate": "О487СЕ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3434,
+     "norm_liters": 1042.29,
+     "actual_liters": 1101.72,
+     "deviation_liters": 59.43,
+     "deviation_pct": 5.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-034",
+     "plate": "Р450МС90",
+     "fuel_type": "diesel",
+     "mileage_km": 5089,
+     "norm_liters": 2080.38,
+     "actual_liters": 2028.88,
+     "deviation_liters": -51.5,
+     "deviation_pct": -2.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-035",
+     "plate": "Е995МА150",
+     "fuel_type": "diesel",
+     "mileage_km": 3872,
+     "norm_liters": 1105.84,
+     "actual_liters": 1146.61,
+     "deviation_liters": 40.77,
+     "deviation_pct": 3.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-036",
+     "plate": "В275МУ150",
+     "fuel_type": "diesel",
+     "mileage_km": 4221,
+     "norm_liters": 1456.08,
+     "actual_liters": 1511.57,
+     "deviation_liters": 55.49,
+     "deviation_pct": 3.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-037",
+     "plate": "Е435УН99",
+     "fuel_type": "diesel",
+     "mileage_km": 3958,
+     "norm_liters": 1139.27,
+     "actual_liters": 1177.75,
+     "deviation_liters": 38.48,
+     "deviation_pct": 3.4,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-038",
+     "plate": "Н868РК150",
+     "fuel_type": "petrol",
+     "mileage_km": 1860,
+     "norm_liters": 218.92,
+     "actual_liters": 216.85,
+     "deviation_liters": -2.07,
+     "deviation_pct": -0.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-039",
+     "plate": "А401ХН99",
+     "fuel_type": "diesel",
+     "mileage_km": 3837,
+     "norm_liters": 1547.08,
+     "actual_liters": 1608.07,
+     "deviation_liters": 60.99,
+     "deviation_pct": 3.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-040",
+     "plate": "С214АС150",
+     "fuel_type": "diesel",
+     "mileage_km": 4975,
+     "norm_liters": 1771.9,
+     "actual_liters": 1762.56,
+     "deviation_liters": -9.34,
+     "deviation_pct": -0.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-041",
+     "plate": "К070СМ150",
+     "fuel_type": "petrol",
+     "mileage_km": 2662,
+     "norm_liters": 251.83,
+     "actual_liters": 246.28,
+     "deviation_liters": -5.55,
+     "deviation_pct": -2.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-042",
+     "plate": "К136ОМ50",
+     "fuel_type": "diesel",
+     "mileage_km": 5229,
+     "norm_liters": 2202.04,
+     "actual_liters": 2076.86,
+     "deviation_liters": -125.18,
+     "deviation_pct": -5.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-043",
+     "plate": "Н593РО150",
+     "fuel_type": "gas",
+     "mileage_km": 6325,
+     "norm_liters": 2749.48,
+     "actual_liters": 2743.22,
+     "deviation_liters": -6.26,
+     "deviation_pct": -0.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-044",
+     "plate": "О483УС90",
+     "fuel_type": "diesel",
+     "mileage_km": 4486,
+     "norm_liters": 1522.37,
+     "actual_liters": 1509.88,
+     "deviation_liters": -12.49,
+     "deviation_pct": -0.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-045",
+     "plate": "А186АС99",
+     "fuel_type": "diesel",
+     "mileage_km": 4742,
+     "norm_liters": 1094.07,
+     "actual_liters": 1152.64,
+     "deviation_liters": 58.57,
+     "deviation_pct": 5.4,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-046",
+     "plate": "С310НР150",
+     "fuel_type": "diesel",
+     "mileage_km": 4717,
+     "norm_liters": 1510.95,
+     "actual_liters": 1569.37,
+     "deviation_liters": 58.42,
+     "deviation_pct": 3.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-047",
+     "plate": "Т307ЕО50",
+     "fuel_type": "diesel",
+     "mileage_km": 1953,
+     "norm_liters": 505.28,
+     "actual_liters": 524.67,
+     "deviation_liters": 19.39,
+     "deviation_pct": 3.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-048",
+     "plate": "В486НЕ50",
+     "fuel_type": "gas",
+     "mileage_km": 144,
+     "norm_liters": 16.39,
+     "actual_liters": 17.13,
+     "deviation_liters": 0.74,
+     "deviation_pct": 4.5,
+     "overrun": false
+    }
+   ]
+  },
+  {
+   "report": "fuel",
+   "params": {
+    "year": 2025,
+    "month": 7
+   },
+   "rows": [
+    {
+     "vehicle_id": "V-001",
+     "plate": "С818РО90",
+     "fuel_type": "diesel",
+     "mileage_km": 5764,
+     "norm_liters": 2005.87,
+     "actual_liters": 1949.62,
+     "deviation_liters": -56.25,
+     "deviation_pct": -2.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-002",
+     "plate": "К352КС99",
+     "fuel_type": "petrol",
+     "mileage_km": 2535,
+     "norm_liters": 200.26,
+     "actual_liters": 198.67,
+     "deviation_liters": -1.59,
+     "deviation_pct": -0.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-003",
+     "plate": "Е682МС150",
+     "fuel_type": "gas",
+     "mileage_km": 5918,
+     "norm_liters": 1970.69,
+     "actual_liters": 1947.42,
+     "deviation_liters": -23.27,
+     "deviation_pct": -1.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-004",
+     "plate": "Н526КМ99",
+     "fuel_type": "petrol",
+     "mileage_km": 2500,
+     "norm_liters": 220.0,
+     "actual_liters": 216.13,
+     "deviation_liters": -3.87,
+     "deviation_pct": -1.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-005",
+     "plate": "Е647РТ50",
+     "fuel_type": "petrol",
+     "mileage_km": 2594,
+     "norm_liters": 228.27,
+     "actual_liters": 233.13,
+     "deviation_liters": 4.86,
+     "deviation_pct": 2.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-006",
+     "plate": "У244ХН150",
+     "fuel_type": "petrol",
+     "mileage_km": 2817,
+     "norm_liters": 298.6,
+     "actual_liters": 293.02,
+     "deviation_liters": -5.58,
+     "deviation_pct": -1.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-007",
+     "plate": "К619РЕ77",
+     "fuel_type": "gas",
+     "mileage_km": 4323,
+     "norm_liters": 929.44,
+     "actual_liters": 981.96,
+     "deviation_liters": 52.52,
+     "deviation_pct": 5.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-008",
+     "plate": "Х731СН150",
+     "fuel_type": "diesel",
+     "mileage_km": 5705,
+     "norm_liters": 1779.96,
+     "actual_liters": 1676.71,
+     "deviation_liters": -103.25,
+     "deviation_pct": -5.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-009",
+     "plate": "Т437ТТ777",
+     "fuel_type": "gas",
+     "mileage_km": 5392,
+     "norm_liters": 1579.86,
+     "actual_liters": 1660.09,
+     "deviation_liters": 80.23,
+     "deviation_pct": 5.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-010",
+     "plate": "К756ЕР90",
+     "fuel_type": "gas",
+     "mileage_km": 5555,
+     "norm_liters": 1499.85,
+     "actual_liters": 1545.75,
+     "deviation_liters": 45.9,
+     "deviation_pct": 3.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-011",
+     "plate": "А951ТВ90",
+     "fuel_type": "diesel",
+     "mileage_km": 4754,
+     "norm_liters": 1236.04,
+     "actual_liters": 1293.99,
+     "deviation_liters": 57.95,
+     "deviation_pct": 4.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-012",
+     "plate": "У055УО99",
+     "fuel_type": "petrol",
+     "mileage_km": 1895,
+     "norm_liters": 159.18,
+     "actual_liters": 155.79,
+     "deviation_liters": -3.39,
+     "deviation_pct": -2.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-013",
+     "plate": "У923УУ77",
+     "fuel_type": "diesel",
+     "mileage_km": 2609,
+     "norm_liters": 660.08,
+     "actual_liters": 634.58,
+     "deviation_liters": -25.5,
+     "deviation_pct": -3.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-014",
+     "plate": "Н427АВ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3939,
+     "norm_liters": 1106.86,
+     "actual_liters": 1117.62,
+     "deviation_liters": 10.76,
+     "deviation_pct": 1.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-015",
+     "plate": "Х375СА50",
+     "fuel_type": "diesel",
+     "mileage_km": 3420,
+     "norm_liters": 1166.22,
+     "actual_liters": 1164.61,
+     "deviation_liters": -1.61,
+     "deviation_pct": -0.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-016",
+     "plate": "Р001ХТ150",
+     "fuel_type": "diesel",
+     "mileage_km": 5728,
+     "norm_liters": 1913.15,
+     "actual_liters": 1870.31,
+     "deviation_liters": -42.84,
+     "deviation_pct": -2.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-017",
+     "plate": "А174ХН99",
+     "fuel_type": "petrol",
+     "mileage_km": 2406,
+     "norm_liters": 221.35,
+     "actual_liters": 212.23,
+     "deviation_liters": -9.12,
+     "deviation_pct": -4.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-018",
+     "plate": "М028УР777",
+     "fuel_type": "petrol",
+     "mileage_km": 1684,
+     "norm_liters": 183.56,
+     "actual_liters": 178.11,
+     "deviation_liters": -5.45,
+     "deviation_pct": -3.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-019",
+     "plate": "Е121УМ150",
+     "fuel_type": "diesel",
+     "mileage_km": 5141,
+     "norm_liters": 1321.24,
+     "actual_liters": 1399.73,
+     "deviation_liters": 78.49,
+     "deviation_pct": 5.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-020",
+     "plate": "К046СВ150",
+     "fuel_type": "petrol",
+     "mileage_km": 2076,
+     "norm_liters": 161.93,
+     "actual_liters": 163.76,
+     "deviation_liters": 1.83,
+     "deviation_pct": 1.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-021",
+     "plate": "Н904ЕМ150",
+     "fuel_type": "diesel",
+     "mileage_km": 4070,
+     "norm_liters": 1070.41,
+     "actual_liters": 1030.04,
+     "deviation_liters": -40.37,
+     "deviation_pct": -3.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-022",
+     "plate": "К157РТ99",
+     "fuel_type": "gas",
+     "mileage_km": 3426,
+     "norm_liters": 897.61,
+     "actual_liters": 939.58,
+     "deviation_liters": 41.97,
+     "deviation_pct": 4.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-023",
+     "plate": "Н208УН50",
+     "fuel_type": "petrol",
+     "mileage_km": 2478,
+     "norm_liters": 225.5,
+     "actual_liters": 234.1,
+     "deviation_liters": 8.6,
+     "deviation_pct": 3.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-024",
+     "plate": "Т224МС50",
+     "fuel_type": "diesel",
+     "mileage_km": 4790,
+     "norm_liters": 1106.49,
+     "actual_liters": 1131.84,
+     "deviation_liters": 25.35,
+     "deviation_pct": 2.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-025",
+     "plate": "У137ВУ50",
+     "fuel_type": "diesel",
+     "mileage_km": 5270,
+     "norm_liters": 1349.12,
+     "actual_liters": 1330.29,
+     "deviation_liters": -18.83,
+     "deviation_pct": -1.4,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-026",
+     "plate": "Р518ОР99",
+     "fuel_type": "diesel",
+     "mileage_km": 5923,
+     "norm_liters": 1569.59,
+     "actual_liters": 1540.3,
+     "deviation_liters": -29.3,
+     "deviation_pct": -1.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-027",
+     "plate": "В642УТ150",
+     "fuel_type": "petrol",
+     "mileage_km": 1437,
+     "norm_liters": 132.2,
+     "actual_liters": 139.73,
+     "deviation_liters": 7.53,
+     "deviation_pct": 5.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-028",
+     "plate": "У840МН50",
+     "fuel_type": "diesel",
+     "mileage_km": 4218,
+     "norm_liters": 1303.36,
+     "actual_liters": 1373.2,
+     "deviation_liters": 69.84,
+     "deviation_pct": 5.4,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-029",
+     "plate": "У136СХ99",
+     "fuel_type": "diesel",
+     "mileage_km": 5209,
+     "norm_liters": 1901.29,
+     "actual_liters": 1850.35,
+     "deviation_liters": -50.94,
+     "deviation_pct": -2.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-030",
+     "plate": "В964РХ50",
+     "fuel_type": "gas",
+     "mileage_km": 4904,
+     "norm_liters": 1456.49,
+     "actual_liters": 1373.76,
+     "deviation_liters": -82.73,
+     "deviation_pct": -5.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-031",
+     "plate": "Н187ХС777",
+     "fuel_type": "diesel",
+     "mileage_km": 5363,
+     "norm_liters": 1619.63,
+     "actual_liters": 1673.42,
+     "deviation_liters": 53.79,
+     "deviation_pct": 3.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-032",
+     "plate": "У660АО77",
+     "fuel_type": "petrol",
+     "mileage_km": 3332,
+     "norm_liters": 236.57,
+     "actual_liters": 250.49,
+     "deviation_liters": 13.92,
+     "deviation_pct": 5.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-033",
+     "plate": "О487СЕ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3068,
+     "norm_liters": 831.43,
+     "actual_liters": 873.05,
+     "deviation_liters": 41.62,
+     "deviation_pct": 5.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-034",
+     "plate": "Р450МС90",
+     "fuel_type": "diesel",
+     "mileage_km": 4458,
+     "norm_liters": 1627.17,
+     "actual_liters": 1637.07,
+     "deviation_liters": 9.9,
+     "deviation_pct": 0.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-035",
+     "plate": "Е995МА150",
+     "fuel_type": "diesel",
+     "mileage_km": 4766,
+     "norm_liters": 1215.33,
+     "actual_liters": 1277.55,
+     "deviation_liters": 62.22,
+     "deviation_pct": 5.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-036",
+     "plate": "В275МУ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3895,
+     "norm_liters": 1199.66,
+     "actual_liters": 1245.42,
+     "deviation_liters": 45.76,
+     "deviation_pct": 3.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-037",
+     "plate": "Е435УН99",
+     "fuel_type": "diesel",
+     "mileage_km": 2912,
+     "norm_liters": 748.38,
+     "actual_liters": 792.35,
+     "deviation_liters": 43.97,
+     "deviation_pct": 5.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-038",
+     "plate": "Н868РК150",
+     "fuel_type": "petrol",
+     "mileage_km": 1979,
+     "norm_liters": 211.75,
+     "actual_liters": 203.09,
+     "deviation_liters": -8.66,
+     "deviation_pct": -4.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-039",
+     "plate": "А401ХН99",
+     "fuel_type": "diesel",
+     "mileage_km": 3178,
+     "norm_liters": 1144.08,
+     "actual_liters": 1143.36,
+     "deviation_liters": -0.72,
+     "deviation_pct": -0.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-040",
+     "plate": "С214АС150",
+     "fuel_type": "diesel",
+     "mileage_km": 5933,
+     "norm_liters": 1886.69,
+     "actual_liters": 1861.7,
+     "deviation_liters": -24.99,
+     "deviation_pct": -1.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-041",
+     "plate": "К070СМ150",
+     "fuel_type": "petrol",
+     "mileage_km": 2151,
+     "norm_liters": 184.99,
+     "actual_liters": 176.5,
+     "deviation_liters": -8.49,
+     "deviation_pct": -4.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-042",
+     "plate": "К136ОМ50",
+     "fuel_type": "diesel",
+     "mileage_km": 4650,
+     "norm_liters": 1748.4,
+     "actual_liters": 1684.42,
+     "deviation_liters": -63.98,
+     "deviation_pct": -3.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-043",
+     "plate": "Н593РО150",
+     "fuel_type": "gas",
+     "mileage_km": 3550,
+     "norm_liters": 1341.9,
+     "actual_liters": 1371.22,
+     "deviation_liters": 29.32,
+     "deviation_pct": 2.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-044",
+     "plate": "О483УС90",
+     "fuel_type": "diesel",
+     "mileage_km": 4758,
+     "norm_liters": 1441.67,
+     "actual_liters": 1489.86,
+     "deviation_liters": 48.19,
+     "deviation_pct": 3.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-045",
+     "plate": "А186АС99",
+     "fuel_type": "diesel",
+     "mileage_km": 3889,
+     "norm_liters": 801.13,
+     "actual_liters": 786.67,
+     "deviation_liters": -14.46,
+     "deviation_pct": -1.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-046",
+     "plate": "С310НР150",
+     "fuel_type": "diesel",
+     "mileage_km": 5132,
+     "norm_liters": 1467.75,
+     "actual_liters": 1494.59,
+     "deviation_liters": 26.84,
+     "deviation_pct": 1.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-047",
+     "plate": "Т307ЕО50",
+     "fuel_type": "diesel",
+     "mileage_km": 4478,
+     "norm_liters": 1034.42,
+     "actual_liters": 999.97,
+     "deviation_liters": -34.45,
+     "deviation_pct": -3.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-049",
+     "plate": "Х145СВ77",
+     "fuel_type": "diesel",
+     "mileage_km": 392,
+     "norm_liters": 128.58,
+     "actual_liters": 121.77,
+     "deviation_liters": -6.81,
+     "deviation_pct": -5.3,
+     "overrun": false
+    }
+   ]
+  },
+  {
+   "report": "fuel",
+   "params": {
+    "year": 2025,
+    "month": 2
+   },
+   "rows": [
+    {
+     "vehicle_id": "V-001",
+     "plate": "С818РО90",
+     "fuel_type": "diesel",
+     "mileage_km": 2698,
+     "norm_liters": 1051.57,
+     "actual_liters": 1030.25,
+     "deviation_liters": -21.32,
+     "deviation_pct": -2.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-002",
+     "plate": "К352КС99",
+     "fuel_type": "petrol",
+     "mileage_km": 1632,
+     "norm_liters": 141.82,
+     "actual_liters": 138.89,
+     "deviation_liters": -2.93,
+     "deviation_pct": -2.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-003",
+     "plate": "Е682МС150",
+     "fuel_type": "gas",
+     "mileage_km": 3209,
+     "norm_liters": 1228.89,
+     "actual_liters": 1297.37,
+     "deviation_liters": 68.48,
+     "deviation_pct": 5.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-004",
+     "plate": "Н526КМ99",
+     "fuel_type": "petrol",
+     "mileage_km": 1151,
+     "norm_liters": 111.42,
+     "actual_liters": 117.31,
+     "deviation_liters": 5.89,
+     "deviation_pct": 5.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-005",
+     "plate": "Е647РТ50",
+     "fuel_type": "petrol",
+     "mileage_km": 1036,
+     "norm_liters": 100.28,
+     "actual_liters": 122.79,
+     "deviation_liters": 22.51,
+     "deviation_pct": 22.4,
+     "overrun": true
+    },
+    {
+     "vehicle_id": "V-006",
+     "plate": "У244ХН150",
+     "fuel_type": "petrol",
+     "mileage_km": 2176,
+     "norm_liters": 253.72,
+     "actual_liters": 260.57,
+     "deviation_liters": 6.85,
+     "deviation_pct": 2.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-007",
+     "plate": "К619РЕ77",
+     "fuel_type": "gas",
+     "mileage_km": 2822,
+     "norm_liters": 697.74,
+     "actual_liters": 680.27,
+     "deviation_liters": -17.47,
+     "deviation_pct": -2.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-008",
+     "plate": "Х731СН150",
+     "fuel_type": "diesel",
+     "mileage_km": 3200,
+     "norm_liters": 1118.21,
+     "actual_liters": 1170.69,
+     "deviation_liters": 52.48,
+     "deviation_pct": 4.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-009",
+     "plate": "Т437ТТ777",
+     "fuel_type": "gas",
+     "mileage_km": 3618,
+     "norm_liters": 1219.09,
+     "actual_liters": 1194.47,
+     "deviation_liters": -24.62,
+     "deviation_pct": -2.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-010",
+     "plate": "К756ЕР90",
+     "fuel_type": "gas",
+     "mileage_km": 3646,
+     "norm_liters": 1132.08,
+     "actual_liters": 1163.45,
+     "deviation_liters": 31.37,
+     "deviation_pct": 2.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-011",
+     "plate": "А951ТВ90",
+     "fuel_type": "diesel",
+     "mileage_km": 2412,
+     "norm_liters": 702.37,
+     "actual_liters": 699.75,
+     "deviation_liters": -2.62,
+     "deviation_pct": -0.4,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-012",
+     "plate": "У055УО99",
+     "fuel_type": "petrol",
+     "mileage_km": 1839,
+     "norm_liters": 169.92,
+     "actual_liters": 176.81,
+     "deviation_liters": 6.89,
+     "deviation_pct": 4.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-013",
+     "plate": "У923УУ77",
+     "fuel_type": "diesel",
+     "mileage_km": 3729,
+     "norm_liters": 1056.65,
+     "actual_liters": 1026.84,
+     "deviation_liters": -29.81,
+     "deviation_pct": -2.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-014",
+     "plate": "Н427АВ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3646,
+     "norm_liters": 1147.47,
+     "actual_liters": 1172.47,
+     "deviation_liters": 25.0,
+     "deviation_pct": 2.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-015",
+     "plate": "Х375СА50",
+     "fuel_type": "diesel",
+     "mileage_km": 5039,
+     "norm_liters": 1924.49,
+     "actual_liters": 1877.13,
+     "deviation_liters": -47.36,
+     "deviation_pct": -2.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-016",
+     "plate": "Р001ХТ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3597,
+     "norm_liters": 1345.57,
+     "actual_liters": 1392.18,
+     "deviation_liters": 46.61,
+     "deviation_pct": 3.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-017",
+     "plate": "А174ХН99",
+     "fuel_type": "petrol",
+     "mileage_km": 2566,
+     "norm_liters": 259.68,
+     "actual_liters": 257.47,
+     "deviation_liters": -2.21,
+     "deviation_pct": -0.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-018",
+     "plate": "М028УР777",
+     "fuel_type": "petrol",
+     "mileage_km": 2116,
+     "norm_liters": 253.71,
+     "actual_liters": 264.62,
+     "deviation_liters": 10.91,
+     "deviation_pct": 4.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-019",
+     "plate": "Е121УМ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3144,
+     "norm_liters": 904.97,
+     "actual_liters": 872.63,
+     "deviation_liters": -32.34,
+     "deviation_pct": -3.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-020",
+     "plate": "К046СВ150",
+     "fuel_type": "petrol",
+     "mileage_km": 2174,
+     "norm_liters": 186.53,
+     "actual_liters": 183.7,
+     "deviation_liters": -2.83,
+     "deviation_pct": -1.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-021",
+     "plate": "Н904ЕМ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3139,
+     "norm_liters": 924.62,
+     "actual_liters": 892.34,
+     "deviation_liters": -32.28,
+     "deviation_pct": -3.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-022",
+     "plate": "К157РТ99",
+     "fuel_type": "gas",
+     "mileage_km": 3997,
+     "norm_liters": 1204.3,
+     "actual_liters": 1196.18,
+     "deviation_liters": -8.12,
+     "deviation_pct": -0.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-023",
+     "plate": "Н208УН50",
+     "fuel_type": "petrol",
+     "mileage_km": 2384,
+     "norm_liters": 238.64,
+     "actual_liters": 251.66,
+     "deviation_liters": 13.02,
+     "deviation_pct": 5.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-024",
+     "plate": "Т224МС50",
+     "fuel_type": "diesel",
+     "mileage_km": 3876,
+     "norm_liters": 1002.8,
+     "actual_liters": 1050.1,
+     "deviation_liters": 47.3,
+     "deviation_pct": 4.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-025",
+     "plate": "У137ВУ50",
+     "fuel_type": "diesel",
+     "mileage_km": 5219,
+     "norm_liters": 1496.39,
+     "actual_liters": 1482.42,
+     "deviation_liters": -13.97,
+     "deviation_pct": -0.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-026",
+     "plate": "Р518ОР99",
+     "fuel_type": "diesel",
+     "mileage_km": 4407,
+     "norm_liters": 1308.0,
+     "actual_liters": 1259.67,
+     "deviation_liters": -48.33,
+     "deviation_pct": -3.7,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-027",
+     "plate": "В642УТ150",
+     "fuel_type": "petrol",
+     "mileage_km": 2276,
+     "norm_liters": 230.33,
+     "actual_liters": 223.57,
+     "deviation_liters": -6.76,
+     "deviation_pct": -2.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-028",
+     "plate": "У840МН50",
+     "fuel_type": "diesel",
+     "mileage_km": 3840,
+     "norm_liters": 1328.95,
+     "actual_liters": 1358.49,
+     "deviation_liters": 29.54,
+     "deviation_pct": 2.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-029",
+     "plate": "У136СХ99",
+     "fuel_type": "diesel",
+     "mileage_km": 4685,
+     "norm_liters": 1915.23,
+     "actual_liters": 1836.97,
+     "deviation_liters": -78.26,
+     "deviation_pct": -4.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-030",
+     "plate": "В964РХ50",
+     "fuel_type": "gas",
+     "mileage_km": 3988,
+     "norm_liters": 1362.1,
+     "actual_liters": 1443.18,
+     "deviation_liters": 81.08,
+     "deviation_pct": 6.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-031",
+     "plate": "Н187ХС777",
+     "fuel_type": "diesel",
+     "mileage_km": 3284,
+     "norm_liters": 1110.78,
+     "actual_liters": 1154.1,
+     "deviation_liters": 43.32,
+     "deviation_pct": 3.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-032",
+     "plate": "У660АО77",
+     "fuel_type": "petrol",
+     "mileage_km": 2039,
+     "norm_liters": 159.25,
+     "actual_liters": 154.21,
+     "deviation_liters": -5.04,
+     "deviation_pct": -3.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-033",
+     "plate": "О487СЕ150",
+     "fuel_type": "diesel",
+     "mileage_km": 3511,
+     "norm_liters": 1065.66,
+     "actual_liters": 1086.88,
+     "deviation_liters": 21.22,
+     "deviation_pct": 2.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-034",
+     "plate": "Р450МС90",
+     "fuel_type": "diesel",
+     "mileage_km": 4054,
+     "norm_liters": 1657.28,
+     "actual_liters": 1695.66,
+     "deviation_liters": 38.38,
+     "deviation_pct": 2.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-035",
+     "plate": "Е995МА150",
+     "fuel_type": "diesel",
+     "mileage_km": 3432,
+     "norm_liters": 980.18,
+     "actual_liters": 926.36,
+     "deviation_liters": -53.82,
+     "deviation_pct": -5.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-036",
+     "plate": "В275МУ150",
+     "fuel_type": "diesel",
+     "mileage_km": 4120,
+     "norm_liters": 1421.24,
+     "actual_liters": 1491.88,
+     "deviation_liters": 70.64,
+     "deviation_pct": 5.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-037",
+     "plate": "Е435УН99",
+     "fuel_type": "diesel",
+     "mileage_km": 3505,
+     "norm_liters": 1008.88,
+     "actual_liters": 1059.88,
+     "deviation_liters": 51.0,
+     "deviation_pct": 5.1,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-038",
+     "plate": "Н868РК150",
+     "fuel_type": "petrol",
+     "mileage_km": 1939,
+     "norm_liters": 228.22,
+     "actual_liters": 234.12,
+     "deviation_liters": 5.9,
+     "deviation_pct": 2.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-039",
+     "plate": "А401ХН99",
+     "fuel_type": "diesel",
+     "mileage_km": 5189,
+     "norm_liters": 2092.2,
+     "actual_liters": 2144.11,
+     "deviation_liters": 51.91,
+     "deviation_pct": 2.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-040",
+     "plate": "С214АС150",
+     "fuel_type": "diesel",
+     "mileage_km": 4027,
+     "norm_liters": 1434.26,
+     "actual_liters": 1449.11,
+     "deviation_liters": 14.85,
+     "deviation_pct": 1.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-041",
+     "plate": "К070СМ150",
+     "fuel_type": "petrol",
+     "mileage_km": 2327,
+     "norm_liters": 220.13,
+     "actual_liters": 232.99,
+     "deviation_liters": 12.86,
+     "deviation_pct": 5.8,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-042",
+     "plate": "К136ОМ50",
+     "fuel_type": "diesel",
+     "mileage_km": 4525,
+     "norm_liters": 1905.57,
+     "actual_liters": 1822.79,
+     "deviation_liters": -82.78,
+     "deviation_pct": -4.3,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-043",
+     "plate": "Н593РО150",
+     "fuel_type": "gas",
+     "mileage_km": 3622,
+     "norm_liters": 1574.48,
+     "actual_liters": 1544.0,
+     "deviation_liters": -30.48,
+     "deviation_pct": -1.9,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-044",
+     "plate": "О483УС90",
+     "fuel_type": "diesel",
+     "mileage_km": 3924,
+     "norm_liters": 1331.65,
+     "actual_liters": 1338.1,
+     "deviation_liters": 6.45,
+     "deviation_pct": 0.5,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-045",
+     "plate": "А186АС99",
+     "fuel_type": "diesel",
+     "mileage_km": 3923,
+     "norm_liters": 905.11,
+     "actual_liters": 950.16,
+     "deviation_liters": 45.05,
+     "deviation_pct": 5.0,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-046",
+     "plate": "С310НР150",
+     "fuel_type": "diesel",
+     "mileage_km": 2975,
+     "norm_liters": 952.95,
+     "actual_liters": 977.43,
+     "deviation_liters": 24.48,
+     "deviation_pct": 2.6,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-047",
+     "plate": "Т307ЕО50",
+     "fuel_type": "diesel",
+     "mileage_km": 2620,
+     "norm_liters": 677.85,
+     "actual_liters": 685.9,
+     "deviation_liters": 8.05,
+     "deviation_pct": 1.2,
+     "overrun": false
+    },
+    {
+     "vehicle_id": "V-049",
+     "plate": "Х145СВ77",
+     "fuel_type": "diesel",
+     "mileage_km": 222,
+     "norm_liters": 81.55,
+     "actual_liters": 76.76,
+     "deviation_liters": -4.79,
+     "deviation_pct": -5.9,
+     "overrun": false
+    }
+   ]
+  },
+  {
+   "report": "maintenance-due",
+   "params": {
+    "as_of": "2025-04-06"
+   },
+   "rows": [
+    {
+     "vehicle_id": "V-018",
+     "plate": "М028УР777",
+     "current_odometer_km": 52780,
+     "service_odometer_km": 42709,
+     "last_service_at": null,
+     "service_interval_km": 10000,
+     "km_since_service": 10071,
+     "km_remaining": -71,
+     "status": "overdue"
+    },
+    {
+     "vehicle_id": "V-025",
+     "plate": "У137ВУ50",
+     "current_odometer_km": 225563,
+     "service_odometer_km": 206510,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 19053,
+     "km_remaining": 947,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-024",
+     "plate": "Т224МС50",
+     "current_odometer_km": 204085,
+     "service_odometer_km": 185123,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 18962,
+     "km_remaining": 1038,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-046",
+     "plate": "С310НР150",
+     "current_odometer_km": 396802,
+     "service_odometer_km": 377961,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 18841,
+     "km_remaining": 1159,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-027",
+     "plate": "В642УТ150",
+     "current_odometer_km": 105425,
+     "service_odometer_km": 96650,
+     "last_service_at": null,
+     "service_interval_km": 10000,
+     "km_since_service": 8775,
+     "km_remaining": 1225,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-035",
+     "plate": "Е995МА150",
+     "current_odometer_km": 384609,
+     "service_odometer_km": 371280,
+     "last_service_at": null,
+     "service_interval_km": 15000,
+     "km_since_service": 13329,
+     "km_remaining": 1671,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-005",
+     "plate": "Е647РТ50",
+     "current_odometer_km": 64694,
+     "service_odometer_km": 56672,
+     "last_service_at": null,
+     "service_interval_km": 10000,
+     "km_since_service": 8022,
+     "km_remaining": 1978,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-022",
+     "plate": "К157РТ99",
+     "current_odometer_km": 394777,
+     "service_odometer_km": 382120,
+     "last_service_at": null,
+     "service_interval_km": 15000,
+     "km_since_service": 12657,
+     "km_remaining": 2343,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-030",
+     "plate": "В964РХ50",
+     "current_odometer_km": 135383,
+     "service_odometer_km": 117741,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 17642,
+     "km_remaining": 2358,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-006",
+     "plate": "У244ХН150",
+     "current_odometer_km": 50477,
+     "service_odometer_km": 43747,
+     "last_service_at": "2025-01-13T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 6730,
+     "km_remaining": 3270,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-023",
+     "plate": "Н208УН50",
+     "current_odometer_km": 40844,
+     "service_odometer_km": 34290,
+     "last_service_at": null,
+     "service_interval_km": 10000,
+     "km_since_service": 6554,
+     "km_remaining": 3446,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-032",
+     "plate": "У660АО77",
+     "current_odometer_km": 55133,
+     "service_odometer_km": 48700,
+     "last_service_at": null,
+     "service_interval_km": 10000,
+     "km_since_service": 6433,
+     "km_remaining": 3567,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-020",
+     "plate": "К046СВ150",
+     "current_odometer_km": 182307,
+     "service_odometer_km": 171261,
+     "last_service_at": null,
+     "service_interval_km": 15000,
+     "km_since_service": 11046,
+     "km_remaining": 3954,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-041",
+     "plate": "К070СМ150",
+     "current_odometer_km": 40957,
+     "service_odometer_km": 35045,
+     "last_service_at": "2025-01-17T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 5912,
+     "km_remaining": 4088,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-037",
+     "plate": "Е435УН99",
+     "current_odometer_km": 285858,
+     "service_odometer_km": 269971,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 15887,
+     "km_remaining": 4113,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-016",
+     "plate": "Р001ХТ150",
+     "current_odometer_km": 171201,
+     "service_odometer_km": 156040,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 15161,
+     "km_remaining": 4839,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-028",
+     "plate": "У840МН50",
+     "current_odometer_km": 413868,
+     "service_odometer_km": 404229,
+     "last_service_at": "2025-01-22T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 9639,
+     "km_remaining": 5361,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-002",
+     "plate": "К352КС99",
+     "current_odometer_km": 98431,
+     "service_odometer_km": 93796,
+     "last_service_at": "2025-01-28T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 4635,
+     "km_remaining": 5365,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-038",
+     "plate": "Н868РК150",
+     "current_odometer_km": 157525,
+     "service_odometer_km": 148067,
+     "last_service_at": null,
+     "service_interval_km": 15000,
+     "km_since_service": 9458,
+     "km_remaining": 5542,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-036",
+     "plate": "В275МУ150",
+     "current_odometer_km": 107097,
+     "service_odometer_km": 92820,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 14277,
+     "km_remaining": 5723,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-039",
+     "plate": "А401ХН99",
+     "current_odometer_km": 340748,
+     "service_odometer_km": 326530,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 14218,
+     "km_remaining": 5782,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-033",
+     "plate": "О487СЕ150",
+     "current_odometer_km": 252898,
+     "service_odometer_km": 244090,
+     "last_service_at": "2025-02-06T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 8808,
+     "km_remaining": 6192,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-004",
+     "plate": "Н526КМ99",
+     "current_odometer_km": 142549,
+     "service_odometer_km": 138860,
+     "last_service_at": "2025-02-05T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 3689,
+     "km_remaining": 6311,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-050",
+     "plate": "Р186ОК77",
+     "current_odometer_km": 33420,
+     "service_odometer_km": 29814,
+     "last_service_at": null,
+     "service_interval_km": 10000,
+     "km_since_service": 3606,
+     "km_remaining": 6394,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-003",
+     "plate": "Е682МС150",
+     "current_odometer_km": 221905,
+     "service_odometer_km": 209280,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 12625,
+     "km_remaining": 7375,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-009",
+     "plate": "Т437ТТ777",
+     "current_odometer_km": 194623,
+     "service_odometer_km": 187027,
+     "last_service_at": "2025-02-10T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 7596,
+     "km_remaining": 7404,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-040",
+     "plate": "С214АС150",
+     "current_odometer_km": 353028,
+     "service_odometer_km": 340773,
+     "last_service_at": "2025-01-14T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 12255,
+     "km_remaining": 7745,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-001",
+     "plate": "С818РО90",
+     "current_odometer_km": 415795,
+     "service_odometer_km": 408596,
+     "last_service_at": "2025-02-11T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 7199,
+     "km_remaining": 7801,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-012",
+     "plate": "У055УО99",
+     "current_odometer_km": 82415,
+     "service_odometer_km": 80610,
+     "last_service_at": "2025-03-18T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 1805,
+     "km_remaining": 8195,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-011",
+     "plate": "А951ТВ90",
+     "current_odometer_km": 212960,
+     "service_odometer_km": 201315,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 11645,
+     "km_remaining": 8355,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-017",
+     "plate": "А174ХН99",
+     "current_odometer_km": 91774,
+     "service_odometer_km": 90293,
+     "last_service_at": "2025-03-17T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 1481,
+     "km_remaining": 8519,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-008",
+     "plate": "Х731СН150",
+     "current_odometer_km": 38806,
+     "service_odometer_km": 32975,
+     "last_service_at": "2025-03-01T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 5831,
+     "km_remaining": 9169,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-021",
+     "plate": "Н904ЕМ150",
+     "current_odometer_km": 101713,
+     "service_odometer_km": 91220,
+     "last_service_at": null,
+     "service_interval_km": 20000,
+     "km_since_service": 10493,
+     "km_remaining": 9507,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-019",
+     "plate": "Е121УМ150",
+     "current_odometer_km": 250627,
+     "service_odometer_km": 246537,
+     "last_service_at": "2025-02-26T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 4090,
+     "km_remaining": 10910,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-042",
+     "plate": "К136ОМ50",
+     "current_odometer_km": 411077,
+     "service_odometer_km": 402188,
+     "last_service_at": "2025-02-03T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 8889,
+     "km_remaining": 11111,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-034",
+     "plate": "Р450МС90",
+     "current_odometer_km": 219296,
+     "service_odometer_km": 215659,
+     "last_service_at": "2025-02-28T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 3637,
+     "km_remaining": 11363,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-045",
+     "plate": "А186АС99",
+     "current_odometer_km": 118827,
+     "service_odometer_km": 110803,
+     "last_service_at": "2025-01-30T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 8024,
+     "km_remaining": 11976,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-013",
+     "plate": "У923УУ77",
+     "current_odometer_km": 135779,
+     "service_odometer_km": 128372,
+     "last_service_at": "2025-02-04T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 7407,
+     "km_remaining": 12593,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-031",
+     "plate": "Н187ХС777",
+     "current_odometer_km": 107780,
+     "service_odometer_km": 105386,
+     "last_service_at": "2025-03-25T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 2394,
+     "km_remaining": 12606,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-044",
+     "plate": "О483УС90",
+     "current_odometer_km": 232003,
+     "service_odometer_km": 230071,
+     "last_service_at": "2025-03-21T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 1932,
+     "km_remaining": 13068,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-026",
+     "plate": "Р518ОР99",
+     "current_odometer_km": 327862,
+     "service_odometer_km": 326666,
+     "last_service_at": "2025-03-28T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 1196,
+     "km_remaining": 13804,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-014",
+     "plate": "Н427АВ150",
+     "current_odometer_km": 376407,
+     "service_odometer_km": 370749,
+     "last_service_at": "2025-02-20T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 5658,
+     "km_remaining": 14342,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-007",
+     "plate": "К619РЕ77",
+     "current_odometer_km": 419717,
+     "service_odometer_km": 414185,
+     "last_service_at": "2025-02-12T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 5532,
+     "km_remaining": 14468,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-010",
+     "plate": "К756ЕР90",
+     "current_odometer_km": 167858,
+     "service_odometer_km": 162523,
+     "last_service_at": "2025-03-01T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 5335,
+     "km_remaining": 14665,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-029",
+     "plate": "У136СХ99",
+     "current_odometer_km": 347249,
+     "service_odometer_km": 347249,
+     "last_service_at": "2025-04-04T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 0,
+     "km_remaining": 15000,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-015",
+     "plate": "Х375СА50",
+     "current_odometer_km": 79826,
+     "service_odometer_km": 75472,
+     "last_service_at": "2025-02-25T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 4354,
+     "km_remaining": 15646,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-043",
+     "plate": "Н593РО150",
+     "current_odometer_km": 421259,
+     "service_odometer_km": 418786,
+     "last_service_at": "2025-03-17T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 2473,
+     "km_remaining": 17527,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-047",
+     "plate": "Т307ЕО50",
+     "current_odometer_km": 346194,
+     "service_odometer_km": 345974,
+     "last_service_at": "2025-04-03T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 220,
+     "km_remaining": 19780,
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "report": "maintenance-due",
+   "params": {
+    "as_of": "2025-12-31"
+   },
+   "rows": [
+    {
+     "vehicle_id": "V-006",
+     "plate": "У244ХН150",
+     "current_odometer_km": 71331,
+     "service_odometer_km": 62013,
+     "last_service_at": "2025-09-08T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 9318,
+     "km_remaining": 682,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-019",
+     "plate": "Е121УМ150",
+     "current_odometer_km": 288720,
+     "service_odometer_km": 274456,
+     "last_service_at": "2025-09-29T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 14264,
+     "km_remaining": 736,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-044",
+     "plate": "О483УС90",
+     "current_odometer_km": 271838,
+     "service_odometer_km": 258258,
+     "last_service_at": "2025-10-01T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 13580,
+     "km_remaining": 1420,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-034",
+     "plate": "Р450МС90",
+     "current_odometer_km": 258248,
+     "service_odometer_km": 244701,
+     "last_service_at": "2025-09-25T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 13547,
+     "km_remaining": 1453,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-007",
+     "plate": "К619РЕ77",
+     "current_odometer_km": 451816,
+     "service_odometer_km": 433401,
+     "last_service_at": "2025-07-23T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 18415,
+     "km_remaining": 1585,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-041",
+     "plate": "К070СМ150",
+     "current_odometer_km": 61897,
+     "service_odometer_km": 53798,
+     "last_service_at": "2025-09-07T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 8099,
+     "km_remaining": 1901,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-036",
+     "plate": "В275МУ150",
+     "current_odometer_km": 148623,
+     "service_odometer_km": 130566,
+     "last_service_at": "2025-09-09T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 18057,
+     "km_remaining": 1943,
+     "status": "due_soon"
+    },
+    {
+     "vehicle_id": "V-018",
+     "plate": "М028УР777",
+     "current_odometer_km": 70747,
+     "service_odometer_km": 62872,
+     "last_service_at": "2025-08-28T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 7875,
+     "km_remaining": 2125,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-010",
+     "plate": "К756ЕР90",
+     "current_odometer_km": 199964,
+     "service_odometer_km": 182117,
+     "last_service_at": "2025-08-01T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 17847,
+     "km_remaining": 2153,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-012",
+     "plate": "У055УО99",
+     "current_odometer_km": 97606,
+     "service_odometer_km": 89859,
+     "last_service_at": "2025-07-23T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 7747,
+     "km_remaining": 2253,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-026",
+     "plate": "Р518ОР99",
+     "current_odometer_km": 366737,
+     "service_odometer_km": 354737,
+     "last_service_at": "2025-09-24T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 12000,
+     "km_remaining": 3000,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-014",
+     "plate": "Н427АВ150",
+     "current_odometer_km": 406398,
+     "service_odometer_km": 389693,
+     "last_service_at": "2025-07-25T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 16705,
+     "km_remaining": 3295,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-027",
+     "plate": "В642УТ150",
+     "current_odometer_km": 121773,
+     "service_odometer_km": 115252,
+     "last_service_at": "2025-09-18T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 6521,
+     "km_remaining": 3479,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-016",
+     "plate": "Р001ХТ150",
+     "current_odometer_km": 210550,
+     "service_odometer_km": 194331,
+     "last_service_at": "2025-09-11T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 16219,
+     "km_remaining": 3781,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-023",
+     "plate": "Н208УН50",
+     "current_odometer_km": 59417,
+     "service_odometer_km": 53302,
+     "last_service_at": "2025-09-26T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 6115,
+     "km_remaining": 3885,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-025",
+     "plate": "У137ВУ50",
+     "current_odometer_km": 260185,
+     "service_odometer_km": 244715,
+     "last_service_at": "2025-08-26T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 15470,
+     "km_remaining": 4530,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-002",
+     "plate": "К352КС99",
+     "current_odometer_km": 116819,
+     "service_odometer_km": 111588,
+     "last_service_at": "2025-09-29T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 5231,
+     "km_remaining": 4769,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-050",
+     "plate": "Р186ОК77",
+     "current_odometer_km": 33420,
+     "service_odometer_km": 29814,
+     "last_service_at": null,
+     "service_interval_km": 10000,
+     "km_since_service": 3606,
+     "km_remaining": 6394,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-047",
+     "plate": "Т307ЕО50",
+     "current_odometer_km": 378355,
+     "service_odometer_km": 364812,
+     "last_service_at": "2025-08-22T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 13543,
+     "km_remaining": 6457,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-003",
+     "plate": "Е682МС150",
+     "current_odometer_km": 261121,
+     "service_odometer_km": 247639,
+     "last_service_at": "2025-10-06T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 13482,
+     "km_remaining": 6518,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-004",
+     "plate": "Н526КМ99",
+     "current_odometer_km": 161926,
+     "service_odometer_km": 158860,
+     "last_service_at": "2025-11-21T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 3066,
+     "km_remaining": 6934,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-029",
+     "plate": "У136СХ99",
+     "current_odometer_km": 383400,
+     "service_odometer_km": 375452,
+     "last_service_at": "2025-11-01T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 7948,
+     "km_remaining": 7052,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-017",
+     "plate": "А174ХН99",
+     "current_odometer_km": 111937,
+     "service_odometer_km": 109052,
+     "last_service_at": "2025-11-12T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 2885,
+     "km_remaining": 7115,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-022",
+     "plate": "К157РТ99",
+     "current_odometer_km": 432831,
+     "service_odometer_km": 425054,
+     "last_service_at": "2025-10-29T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 7777,
+     "km_remaining": 7223,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-024",
+     "plate": "Т224МС50",
+     "current_odometer_km": 236633,
+     "service_odometer_km": 225231,
+     "last_service_at": "2025-09-29T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 11402,
+     "km_remaining": 8598,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-035",
+     "plate": "Е995МА150",
+     "current_odometer_km": 419633,
+     "service_odometer_km": 413641,
+     "last_service_at": "2025-10-23T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 5992,
+     "km_remaining": 9008,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-040",
+     "plate": "С214АС150",
+     "current_odometer_km": 390183,
+     "service_odometer_km": 379232,
+     "last_service_at": "2025-09-26T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 10951,
+     "km_remaining": 9049,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-005",
+     "plate": "Е647РТ50",
+     "current_odometer_km": 84022,
+     "service_odometer_km": 83712,
+     "last_service_at": "2025-12-24T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 310,
+     "km_remaining": 9690,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-039",
+     "plate": "А401ХН99",
+     "current_odometer_km": 375291,
+     "service_odometer_km": 365113,
+     "last_service_at": "2025-10-28T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 10178,
+     "km_remaining": 9822,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-042",
+     "plate": "К136ОМ50",
+     "current_odometer_km": 450153,
+     "service_odometer_km": 440136,
+     "last_service_at": "2025-10-28T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 10017,
+     "km_remaining": 9983,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-032",
+     "plate": "У660АО77",
+     "current_odometer_km": 76120,
+     "service_odometer_km": 76120,
+     "last_service_at": "2025-12-31T08:00:00",
+     "service_interval_km": 10000,
+     "km_since_service": 0,
+     "km_remaining": 10000,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-030",
+     "plate": "В964РХ50",
+     "current_odometer_km": 166521,
+     "service_odometer_km": 156692,
+     "last_service_at": "2025-10-01T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 9829,
+     "km_remaining": 10171,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-001",
+     "plate": "С818РО90",
+     "current_odometer_km": 454986,
+     "service_odometer_km": 450848,
+     "last_service_at": "2025-12-04T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 4138,
+     "km_remaining": 10862,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-020",
+     "plate": "К046СВ150",
+     "current_odometer_km": 203386,
+     "service_odometer_km": 200026,
+     "last_service_at": "2025-11-15T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 3360,
+     "km_remaining": 11640,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-013",
+     "plate": "У923УУ77",
+     "current_odometer_km": 174123,
+     "service_odometer_km": 166281,
+     "last_service_at": "2025-11-15T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 7842,
+     "km_remaining": 12158,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-031",
+     "plate": "Н187ХС777",
+     "current_odometer_km": 149497,
+     "service_odometer_km": 147049,
+     "last_service_at": "2025-12-13T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 2448,
+     "km_remaining": 12552,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-033",
+     "plate": "О487СЕ150",
+     "current_odometer_km": 288775,
+     "service_odometer_km": 286477,
+     "last_service_at": "2025-12-17T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 2298,
+     "km_remaining": 12702,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-028",
+     "plate": "У840МН50",
+     "current_odometer_km": 449041,
+     "service_odometer_km": 447249,
+     "last_service_at": "2025-12-19T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 1792,
+     "km_remaining": 13208,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-009",
+     "plate": "Т437ТТ777",
+     "current_odometer_km": 231299,
+     "service_odometer_km": 229817,
+     "last_service_at": "2025-12-19T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 1482,
+     "km_remaining": 13518,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-021",
+     "plate": "Н904ЕМ150",
+     "current_odometer_km": 136227,
+     "service_odometer_km": 130315,
+     "last_service_at": "2025-11-14T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 5912,
+     "km_remaining": 14088,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-008",
+     "plate": "Х731СН150",
+     "current_odometer_km": 76078,
+     "service_odometer_km": 75638,
+     "last_service_at": "2025-12-27T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 440,
+     "km_remaining": 14560,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-011",
+     "plate": "А951ТВ90",
+     "current_odometer_km": 248400,
+     "service_odometer_km": 242985,
+     "last_service_at": "2025-11-14T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 5415,
+     "km_remaining": 14585,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-038",
+     "plate": "Н868РК150",
+     "current_odometer_km": 176405,
+     "service_odometer_km": 175994,
+     "last_service_at": "2025-12-25T08:00:00",
+     "service_interval_km": 15000,
+     "km_since_service": 411,
+     "km_remaining": 14589,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-015",
+     "plate": "Х375СА50",
+     "current_odometer_km": 118732,
+     "service_odometer_km": 113330,
+     "last_service_at": "2025-12-01T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 5402,
+     "km_remaining": 14598,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-037",
+     "plate": "Е435УН99",
+     "current_odometer_km": 312905,
+     "service_odometer_km": 307629,
+     "last_service_at": "2025-11-10T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 5276,
+     "km_remaining": 14724,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-045",
+     "plate": "А186АС99",
+     "current_odometer_km": 152855,
+     "service_odometer_km": 149867,
+     "last_service_at": "2025-12-09T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 2988,
+     "km_remaining": 17012,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-043",
+     "plate": "Н593РО150",
+     "current_odometer_km": 459879,
+     "service_odometer_km": 457007,
+     "last_service_at": "2025-12-04T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 2872,
+     "km_remaining": 17128,
+     "status": "ok"
+    },
+    {
+     "vehicle_id": "V-046",
+     "plate": "С310НР150",
+     "current_odometer_km": 434866,
+     "service_odometer_km": 434866,
+     "last_service_at": "2025-12-31T08:00:00",
+     "service_interval_km": 20000,
+     "km_since_service": 0,
+     "km_remaining": 20000,
+     "status": "ok"
+    }
+   ]
+  },
+  {
+   "report": "utilization",
+   "params": {
+    "year": 2025,
+    "month": 3
+   },
+   "rows": [
+    {
+     "vehicle_id": "V-001",
+     "plate": "С818РО90",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-002",
+     "plate": "К352КС99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-003",
+     "plate": "Е682МС150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-004",
+     "plate": "Н526КМ99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 0,
+     "days_idle": 17,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-005",
+     "plate": "Е647РТ50",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-006",
+     "plate": "У244ХН150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 0,
+     "days_idle": 17,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-007",
+     "plate": "К619РЕ77",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-008",
+     "plate": "Х731СН150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 18,
+     "days_in_maintenance": 1,
+     "days_idle": 12,
+     "utilization": 0.581
+    },
+    {
+     "vehicle_id": "V-009",
+     "plate": "Т437ТТ777",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-010",
+     "plate": "К756ЕР90",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 19,
+     "days_in_maintenance": 1,
+     "days_idle": 11,
+     "utilization": 0.613
+    },
+    {
+     "vehicle_id": "V-011",
+     "plate": "А951ТВ90",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-012",
+     "plate": "У055УО99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 19,
+     "days_in_maintenance": 1,
+     "days_idle": 11,
+     "utilization": 0.613
+    },
+    {
+     "vehicle_id": "V-013",
+     "plate": "У923УУ77",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 10,
+     "days_in_maintenance": 10,
+     "days_idle": 11,
+     "utilization": 0.323
+    },
+    {
+     "vehicle_id": "V-014",
+     "plate": "Н427АВ150",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-015",
+     "plate": "Х375СА50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 10,
+     "days_in_maintenance": 0,
+     "days_idle": 21,
+     "utilization": 0.323
+    },
+    {
+     "vehicle_id": "V-016",
+     "plate": "Р001ХТ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-017",
+     "plate": "А174ХН99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 1,
+     "days_idle": 17,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-018",
+     "plate": "М028УР777",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 20,
+     "days_in_maintenance": 0,
+     "days_idle": 11,
+     "utilization": 0.645
+    },
+    {
+     "vehicle_id": "V-019",
+     "plate": "Е121УМ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 0,
+     "days_idle": 19,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-020",
+     "plate": "К046СВ150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 0,
+     "days_idle": 17,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-021",
+     "plate": "Н904ЕМ150",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 11,
+     "days_in_maintenance": 10,
+     "days_idle": 11,
+     "utilization": 0.355
+    },
+    {
+     "vehicle_id": "V-022",
+     "plate": "К157РТ99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 10,
+     "days_in_maintenance": 10,
+     "days_idle": 11,
+     "utilization": 0.323
+    },
+    {
+     "vehicle_id": "V-023",
+     "plate": "Н208УН50",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 11,
+     "days_in_maintenance": 0,
+     "days_idle": 20,
+     "utilization": 0.355
+    },
+    {
+     "vehicle_id": "V-024",
+     "plate": "Т224МС50",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 17,
+     "days_in_maintenance": 0,
+     "days_idle": 14,
+     "utilization": 0.548
+    },
+    {
+     "vehicle_id": "V-025",
+     "plate": "У137ВУ50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-026",
+     "plate": "Р518ОР99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 9,
+     "days_in_maintenance": 9,
+     "days_idle": 13,
+     "utilization": 0.29
+    },
+    {
+     "vehicle_id": "V-027",
+     "plate": "В642УТ150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-028",
+     "plate": "У840МН50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 10,
+     "days_idle": 8,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-029",
+     "plate": "У136СХ99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-030",
+     "plate": "В964РХ50",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-031",
+     "plate": "Н187ХС777",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 1,
+     "days_idle": 18,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-032",
+     "plate": "У660АО77",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 4,
+     "days_idle": 15,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-033",
+     "plate": "О487СЕ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-034",
+     "plate": "Р450МС90",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 10,
+     "days_in_maintenance": 0,
+     "days_idle": 21,
+     "utilization": 0.323
+    },
+    {
+     "vehicle_id": "V-035",
+     "plate": "Е995МА150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-036",
+     "plate": "В275МУ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-037",
+     "plate": "Е435УН99",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 18,
+     "days_in_maintenance": 0,
+     "days_idle": 13,
+     "utilization": 0.581
+    },
+    {
+     "vehicle_id": "V-038",
+     "plate": "Н868РК150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 0,
+     "days_idle": 19,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-039",
+     "plate": "А401ХН99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-040",
+     "plate": "С214АС150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 18,
+     "days_in_maintenance": 0,
+     "days_idle": 13,
+     "utilization": 0.581
+    },
+    {
+     "vehicle_id": "V-041",
+     "plate": "К070СМ150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 3,
+     "days_idle": 16,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-042",
+     "plate": "К136ОМ50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-043",
+     "plate": "Н593РО150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 1,
+     "days_idle": 14,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-044",
+     "plate": "О483УС90",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 1,
+     "days_idle": 17,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-045",
+     "plate": "А186АС99",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 0,
+     "days_idle": 17,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-046",
+     "plate": "С310НР150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 0,
+     "days_idle": 19,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-047",
+     "plate": "Т307ЕО50",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 10,
+     "days_in_maintenance": 0,
+     "days_idle": 21,
+     "utilization": 0.323
+    },
+    {
+     "vehicle_id": "V-050",
+     "plate": "Р186ОК77",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 0,
+     "days_in_maintenance": 0,
+     "days_idle": 31,
+     "utilization": 0.0
+    }
+   ]
+  },
+  {
+   "report": "utilization",
+   "params": {
+    "year": 2025,
+    "month": 12
+   },
+   "rows": [
+    {
+     "vehicle_id": "V-001",
+     "plate": "С818РО90",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 17,
+     "days_in_maintenance": 1,
+     "days_idle": 13,
+     "utilization": 0.548
+    },
+    {
+     "vehicle_id": "V-002",
+     "plate": "К352КС99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 11,
+     "days_in_maintenance": 8,
+     "days_idle": 13,
+     "utilization": 0.355
+    },
+    {
+     "vehicle_id": "V-003",
+     "plate": "Е682МС150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 17,
+     "days_in_maintenance": 0,
+     "days_idle": 14,
+     "utilization": 0.548
+    },
+    {
+     "vehicle_id": "V-004",
+     "plate": "Н526КМ99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 17,
+     "days_in_maintenance": 0,
+     "days_idle": 14,
+     "utilization": 0.548
+    },
+    {
+     "vehicle_id": "V-005",
+     "plate": "Е647РТ50",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 1,
+     "days_idle": 18,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-006",
+     "plate": "У244ХН150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 22,
+     "days_in_maintenance": 0,
+     "days_idle": 9,
+     "utilization": 0.71
+    },
+    {
+     "vehicle_id": "V-007",
+     "plate": "К619РЕ77",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-008",
+     "plate": "Х731СН150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 10,
+     "days_in_maintenance": 1,
+     "days_idle": 20,
+     "utilization": 0.323
+    },
+    {
+     "vehicle_id": "V-009",
+     "plate": "Т437ТТ777",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 1,
+     "days_idle": 18,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-010",
+     "plate": "К756ЕР90",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-011",
+     "plate": "А951ТВ90",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-012",
+     "plate": "У055УО99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 0,
+     "days_in_maintenance": 31,
+     "days_idle": 0,
+     "utilization": 0.0
+    },
+    {
+     "vehicle_id": "V-013",
+     "plate": "У923УУ77",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 19,
+     "days_in_maintenance": 0,
+     "days_idle": 12,
+     "utilization": 0.613
+    },
+    {
+     "vehicle_id": "V-014",
+     "plate": "Н427АВ150",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 8,
+     "days_in_maintenance": 0,
+     "days_idle": 23,
+     "utilization": 0.258
+    },
+    {
+     "vehicle_id": "V-015",
+     "plate": "Х375СА50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 17,
+     "days_in_maintenance": 1,
+     "days_idle": 13,
+     "utilization": 0.548
+    },
+    {
+     "vehicle_id": "V-016",
+     "plate": "Р001ХТ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-017",
+     "plate": "А174ХН99",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 4,
+     "days_idle": 13,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-018",
+     "plate": "М028УР777",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 0,
+     "days_idle": 17,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-019",
+     "plate": "Е121УМ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-020",
+     "plate": "К046СВ150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-021",
+     "plate": "Н904ЕМ150",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-022",
+     "plate": "К157РТ99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-023",
+     "plate": "Н208УН50",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 11,
+     "days_in_maintenance": 0,
+     "days_idle": 20,
+     "utilization": 0.355
+    },
+    {
+     "vehicle_id": "V-024",
+     "plate": "Т224МС50",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-025",
+     "plate": "У137ВУ50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 10,
+     "days_in_maintenance": 0,
+     "days_idle": 21,
+     "utilization": 0.323
+    },
+    {
+     "vehicle_id": "V-026",
+     "plate": "Р518ОР99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 18,
+     "days_in_maintenance": 0,
+     "days_idle": 13,
+     "utilization": 0.581
+    },
+    {
+     "vehicle_id": "V-027",
+     "plate": "В642УТ150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 0,
+     "days_idle": 17,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-028",
+     "plate": "У840МН50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 1,
+     "days_idle": 18,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-029",
+     "plate": "У136СХ99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 12,
+     "days_in_maintenance": 0,
+     "days_idle": 19,
+     "utilization": 0.387
+    },
+    {
+     "vehicle_id": "V-030",
+     "plate": "В964РХ50",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 0,
+     "days_idle": 17,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-031",
+     "plate": "Н187ХС777",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 1,
+     "days_idle": 14,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-032",
+     "plate": "У660АО77",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 1,
+     "days_idle": 16,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-033",
+     "plate": "О487СЕ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 1,
+     "days_idle": 14,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-034",
+     "plate": "Р450МС90",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 11,
+     "days_in_maintenance": 0,
+     "days_idle": 20,
+     "utilization": 0.355
+    },
+    {
+     "vehicle_id": "V-035",
+     "plate": "Е995МА150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 3,
+     "days_in_maintenance": 25,
+     "days_idle": 3,
+     "utilization": 0.097
+    },
+    {
+     "vehicle_id": "V-036",
+     "plate": "В275МУ150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 20,
+     "days_in_maintenance": 0,
+     "days_idle": 11,
+     "utilization": 0.645
+    },
+    {
+     "vehicle_id": "V-037",
+     "plate": "Е435УН99",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 11,
+     "days_in_maintenance": 0,
+     "days_idle": 20,
+     "utilization": 0.355
+    },
+    {
+     "vehicle_id": "V-038",
+     "plate": "Н868РК150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 1,
+     "days_idle": 14,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-039",
+     "plate": "А401ХН99",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 16,
+     "days_in_maintenance": 0,
+     "days_idle": 15,
+     "utilization": 0.516
+    },
+    {
+     "vehicle_id": "V-040",
+     "plate": "С214АС150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 15,
+     "days_in_maintenance": 0,
+     "days_idle": 16,
+     "utilization": 0.484
+    },
+    {
+     "vehicle_id": "V-041",
+     "plate": "К070СМ150",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 0,
+     "days_idle": 18,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-042",
+     "plate": "К136ОМ50",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 19,
+     "days_in_maintenance": 0,
+     "days_idle": 12,
+     "utilization": 0.613
+    },
+    {
+     "vehicle_id": "V-043",
+     "plate": "Н593РО150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 11,
+     "days_in_maintenance": 11,
+     "days_idle": 9,
+     "utilization": 0.355
+    },
+    {
+     "vehicle_id": "V-044",
+     "plate": "О483УС90",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 13,
+     "days_in_maintenance": 6,
+     "days_idle": 12,
+     "utilization": 0.419
+    },
+    {
+     "vehicle_id": "V-045",
+     "plate": "А186АС99",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 18,
+     "days_in_maintenance": 1,
+     "days_idle": 12,
+     "utilization": 0.581
+    },
+    {
+     "vehicle_id": "V-046",
+     "plate": "С310НР150",
+     "type": "truck",
+     "days_in_month": 31,
+     "days_on_line": 21,
+     "days_in_maintenance": 1,
+     "days_idle": 9,
+     "utilization": 0.677
+    },
+    {
+     "vehicle_id": "V-047",
+     "plate": "Т307ЕО50",
+     "type": "bus",
+     "days_in_month": 31,
+     "days_on_line": 14,
+     "days_in_maintenance": 2,
+     "days_idle": 15,
+     "utilization": 0.452
+    },
+    {
+     "vehicle_id": "V-050",
+     "plate": "Р186ОК77",
+     "type": "car",
+     "days_in_month": 31,
+     "days_on_line": 0,
+     "days_in_maintenance": 0,
+     "days_idle": 31,
+     "utilization": 0.0
+    }
+   ]
+  },
+  {
+   "report": "drivers",
+   "params": {
+    "year": 2025,
+    "month": 3
+   },
+   "rows": [
+    {
+     "driver_id": "D-001",
+     "full_name": "Макаров Владимир Сергеевич",
+     "trips": 13,
+     "mileage_km": 3331,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-002",
+     "full_name": "Орлов Евгений Алексеевич",
+     "trips": 20,
+     "mileage_km": 4392,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-003",
+     "full_name": "Кузнецов Андрей Петрович",
+     "trips": 24,
+     "mileage_km": 6776,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-004",
+     "full_name": "Зайцев Пётр Юрьевич",
+     "trips": 2,
+     "mileage_km": 168,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-005",
+     "full_name": "Павлов Александр Андреевич",
+     "trips": 1,
+     "mileage_km": 118,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-006",
+     "full_name": "Попов Пётр Олегович",
+     "trips": 18,
+     "mileage_km": 3975,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-007",
+     "full_name": "Иванов Олег Дмитриевич",
+     "trips": 4,
+     "mileage_km": 844,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-008",
+     "full_name": "Зайцев Максим Алексеевич",
+     "trips": 12,
+     "mileage_km": 1776,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-009",
+     "full_name": "Иванов Александр Иванович",
+     "trips": 13,
+     "mileage_km": 3987,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-010",
+     "full_name": "Соколов Виктор Алексеевич",
+     "trips": 2,
+     "mileage_km": 317,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-011",
+     "full_name": "Степанов Павел Павлович",
+     "trips": 12,
+     "mileage_km": 2452,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-012",
+     "full_name": "Григорьев Денис Николаевич",
+     "trips": 10,
+     "mileage_km": 2780,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-013",
+     "full_name": "Лебедева Елена Олеговна",
+     "trips": 4,
+     "mileage_km": 835,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-014",
+     "full_name": "Волкова Светлана Юрьевна",
+     "trips": 19,
+     "mileage_km": 3988,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-015",
+     "full_name": "Волков Александр Юрьевич",
+     "trips": 17,
+     "mileage_km": 4551,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-016",
+     "full_name": "Михайлов Николай Сергеевич",
+     "trips": 3,
+     "mileage_km": 793,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-018",
+     "full_name": "Андреев Роман Викторович",
+     "trips": 3,
+     "mileage_km": 891,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-019",
+     "full_name": "Орлов Дмитрий Петрович",
+     "trips": 16,
+     "mileage_km": 4514,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-020",
+     "full_name": "Козлова Ольга Петровна",
+     "trips": 17,
+     "mileage_km": 3719,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-021",
+     "full_name": "Егоров Максим Михайлович",
+     "trips": 8,
+     "mileage_km": 1889,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-022",
+     "full_name": "Иванов Николай Олегович",
+     "trips": 17,
+     "mileage_km": 4478,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-023",
+     "full_name": "Смирнов Игорь Павлович",
+     "trips": 5,
+     "mileage_km": 1264,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-024",
+     "full_name": "Петров Игорь Михайлович",
+     "trips": 8,
+     "mileage_km": 2373,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-025",
+     "full_name": "Макарова Екатерина Павловна",
+     "trips": 6,
+     "mileage_km": 1008,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-026",
+     "full_name": "Орлов Денис Владимирович",
+     "trips": 4,
+     "mileage_km": 1113,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-027",
+     "full_name": "Козлов Артём Павлович",
+     "trips": 1,
+     "mileage_km": 87,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-028",
+     "full_name": "Козлова Юлия Павловна",
+     "trips": 17,
+     "mileage_km": 3679,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-029",
+     "full_name": "Смирнов Денис Олегович",
+     "trips": 17,
+     "mileage_km": 4372,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-030",
+     "full_name": "Степанов Павел Иванович",
+     "trips": 6,
+     "mileage_km": 1741,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-032",
+     "full_name": "Иванов Максим Михайлович",
+     "trips": 10,
+     "mileage_km": 2504,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-033",
+     "full_name": "Романов Евгений Алексеевич",
+     "trips": 8,
+     "mileage_km": 2194,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-034",
+     "full_name": "Орлов Александр Сергеевич",
+     "trips": 23,
+     "mileage_km": 6674,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-035",
+     "full_name": "Соколов Николай Олегович",
+     "trips": 12,
+     "mileage_km": 3252,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-036",
+     "full_name": "Яковлев Олег Юрьевич",
+     "trips": 8,
+     "mileage_km": 2468,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-037",
+     "full_name": "Попов Виктор Михайлович",
+     "trips": 12,
+     "mileage_km": 3819,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-038",
+     "full_name": "Смирнова Екатерина Павловна",
+     "trips": 8,
+     "mileage_km": 2085,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-039",
+     "full_name": "Яковлев Артём Михайлович",
+     "trips": 16,
+     "mileage_km": 3313,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-040",
+     "full_name": "Попов Денис Юрьевич",
+     "trips": 5,
+     "mileage_km": 1065,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-041",
+     "full_name": "Васильева Мария Владимировна",
+     "trips": 16,
+     "mileage_km": 4935,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-042",
+     "full_name": "Михайлов Игорь Петрович",
+     "trips": 16,
+     "mileage_km": 2863,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-043",
+     "full_name": "Лебедев Павел Владимирович",
+     "trips": 11,
+     "mileage_km": 3313,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-044",
+     "full_name": "Козлов Павел Юрьевич",
+     "trips": 1,
+     "mileage_km": 327,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-045",
+     "full_name": "Васильев Роман Николаевич",
+     "trips": 12,
+     "mileage_km": 1702,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-046",
+     "full_name": "Фролов Павел Николаевич",
+     "trips": 15,
+     "mileage_km": 3558,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-047",
+     "full_name": "Соловьёв Владимир Юрьевич",
+     "trips": 7,
+     "mileage_km": 1905,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-048",
+     "full_name": "Зайцев Пётр Олегович",
+     "trips": 7,
+     "mileage_km": 1443,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-049",
+     "full_name": "Иванов Артём Дмитриевич",
+     "trips": 14,
+     "mileage_km": 3288,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-050",
+     "full_name": "Николаев Николай Михайлович",
+     "trips": 19,
+     "mileage_km": 3835,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-051",
+     "full_name": "Соколов Андрей Павлович",
+     "trips": 13,
+     "mileage_km": 2651,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-052",
+     "full_name": "Николаев Юрий Дмитриевич",
+     "trips": 8,
+     "mileage_km": 1980,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-053",
+     "full_name": "Алексеев Денис Владимирович",
+     "trips": 9,
+     "mileage_km": 2369,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-054",
+     "full_name": "Соловьёв Николай Петрович",
+     "trips": 8,
+     "mileage_km": 1941,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-055",
+     "full_name": "Алексеев Павел Дмитриевич",
+     "trips": 10,
+     "mileage_km": 1620,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-056",
+     "full_name": "Козлова Екатерина Олеговна",
+     "trips": 8,
+     "mileage_km": 1985,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-057",
+     "full_name": "Андреев Николай Владимирович",
+     "trips": 12,
+     "mileage_km": 3201,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-058",
+     "full_name": "Попов Игорь Викторович",
+     "trips": 3,
+     "mileage_km": 848,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-059",
+     "full_name": "Лебедев Роман Викторович",
+     "trips": 2,
+     "mileage_km": 332,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-060",
+     "full_name": "Фролов Александр Олегович",
+     "trips": 2,
+     "mileage_km": 391,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-061",
+     "full_name": "Морозов Сергей Иванович",
+     "trips": 5,
+     "mileage_km": 774,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-063",
+     "full_name": "Лебедев Алексей Дмитриевич",
+     "trips": 15,
+     "mileage_km": 3667,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-064",
+     "full_name": "Николаев Денис Викторович",
+     "trips": 11,
+     "mileage_km": 2782,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-065",
+     "full_name": "Кузнецов Николай Сергеевич",
+     "trips": 4,
+     "mileage_km": 1154,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-066",
+     "full_name": "Фёдоров Пётр Дмитриевич",
+     "trips": 6,
+     "mileage_km": 1395,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-067",
+     "full_name": "Борисов Денис Юрьевич",
+     "trips": 9,
+     "mileage_km": 1508,
+     "violations": 0
+    }
+   ]
+  },
+  {
+   "report": "drivers",
+   "params": {
+    "year": 2025,
+    "month": 9
+   },
+   "rows": [
+    {
+     "driver_id": "D-001",
+     "full_name": "Макаров Владимир Сергеевич",
+     "trips": 8,
+     "mileage_km": 1896,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-002",
+     "full_name": "Орлов Евгений Алексеевич",
+     "trips": 22,
+     "mileage_km": 4929,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-003",
+     "full_name": "Кузнецов Андрей Петрович",
+     "trips": 17,
+     "mileage_km": 4631,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-004",
+     "full_name": "Зайцев Пётр Юрьевич",
+     "trips": 1,
+     "mileage_km": 225,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-005",
+     "full_name": "Павлов Александр Андреевич",
+     "trips": 1,
+     "mileage_km": 237,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-006",
+     "full_name": "Попов Пётр Олегович",
+     "trips": 17,
+     "mileage_km": 3601,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-007",
+     "full_name": "Иванов Олег Дмитриевич",
+     "trips": 14,
+     "mileage_km": 3488,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-008",
+     "full_name": "Зайцев Максим Алексеевич",
+     "trips": 14,
+     "mileage_km": 2256,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-009",
+     "full_name": "Иванов Александр Иванович",
+     "trips": 9,
+     "mileage_km": 2490,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-010",
+     "full_name": "Соколов Виктор Алексеевич",
+     "trips": 1,
+     "mileage_km": 179,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-011",
+     "full_name": "Степанов Павел Павлович",
+     "trips": 14,
+     "mileage_km": 2168,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-012",
+     "full_name": "Григорьев Денис Николаевич",
+     "trips": 5,
+     "mileage_km": 1528,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-013",
+     "full_name": "Лебедева Елена Олеговна",
+     "trips": 1,
+     "mileage_km": 390,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-014",
+     "full_name": "Волкова Светлана Юрьевна",
+     "trips": 14,
+     "mileage_km": 2574,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-015",
+     "full_name": "Волков Александр Юрьевич",
+     "trips": 20,
+     "mileage_km": 4657,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-016",
+     "full_name": "Михайлов Николай Сергеевич",
+     "trips": 5,
+     "mileage_km": 1573,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-017",
+     "full_name": "Романов Евгений Петрович",
+     "trips": 1,
+     "mileage_km": 168,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-019",
+     "full_name": "Орлов Дмитрий Петрович",
+     "trips": 17,
+     "mileage_km": 4854,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-020",
+     "full_name": "Козлова Ольга Петровна",
+     "trips": 15,
+     "mileage_km": 3362,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-021",
+     "full_name": "Егоров Максим Михайлович",
+     "trips": 14,
+     "mileage_km": 3689,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-022",
+     "full_name": "Иванов Николай Олегович",
+     "trips": 14,
+     "mileage_km": 4480,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-023",
+     "full_name": "Смирнов Игорь Павлович",
+     "trips": 3,
+     "mileage_km": 511,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-024",
+     "full_name": "Петров Игорь Михайлович",
+     "trips": 10,
+     "mileage_km": 3319,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-025",
+     "full_name": "Макарова Екатерина Павловна",
+     "trips": 9,
+     "mileage_km": 1491,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-026",
+     "full_name": "Орлов Денис Владимирович",
+     "trips": 10,
+     "mileage_km": 2699,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-027",
+     "full_name": "Козлов Артём Павлович",
+     "trips": 2,
+     "mileage_km": 418,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-028",
+     "full_name": "Козлова Юлия Павловна",
+     "trips": 14,
+     "mileage_km": 2886,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-029",
+     "full_name": "Смирнов Денис Олегович",
+     "trips": 16,
+     "mileage_km": 4331,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-032",
+     "full_name": "Иванов Максим Михайлович",
+     "trips": 10,
+     "mileage_km": 3102,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-033",
+     "full_name": "Романов Евгений Алексеевич",
+     "trips": 11,
+     "mileage_km": 3610,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-034",
+     "full_name": "Орлов Александр Сергеевич",
+     "trips": 24,
+     "mileage_km": 5650,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-035",
+     "full_name": "Соколов Николай Олегович",
+     "trips": 7,
+     "mileage_km": 1870,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-036",
+     "full_name": "Яковлев Олег Юрьевич",
+     "trips": 10,
+     "mileage_km": 3044,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-037",
+     "full_name": "Попов Виктор Михайлович",
+     "trips": 10,
+     "mileage_km": 3307,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-038",
+     "full_name": "Смирнова Екатерина Павловна",
+     "trips": 13,
+     "mileage_km": 3366,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-039",
+     "full_name": "Яковлев Артём Михайлович",
+     "trips": 16,
+     "mileage_km": 3564,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-040",
+     "full_name": "Попов Денис Юрьевич",
+     "trips": 4,
+     "mileage_km": 926,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-041",
+     "full_name": "Васильева Мария Владимировна",
+     "trips": 17,
+     "mileage_km": 5258,
+     "violations": 1
+    },
+    {
+     "driver_id": "D-042",
+     "full_name": "Михайлов Игорь Петрович",
+     "trips": 20,
+     "mileage_km": 3748,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-043",
+     "full_name": "Лебедев Павел Владимирович",
+     "trips": 7,
+     "mileage_km": 2427,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-044",
+     "full_name": "Козлов Павел Юрьевич",
+     "trips": 1,
+     "mileage_km": 277,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-045",
+     "full_name": "Васильев Роман Николаевич",
+     "trips": 21,
+     "mileage_km": 2616,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-046",
+     "full_name": "Фролов Павел Николаевич",
+     "trips": 17,
+     "mileage_km": 4756,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-047",
+     "full_name": "Соловьёв Владимир Юрьевич",
+     "trips": 7,
+     "mileage_km": 2221,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-048",
+     "full_name": "Зайцев Пётр Олегович",
+     "trips": 8,
+     "mileage_km": 2120,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-049",
+     "full_name": "Иванов Артём Дмитриевич",
+     "trips": 13,
+     "mileage_km": 2850,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-050",
+     "full_name": "Николаев Николай Михайлович",
+     "trips": 17,
+     "mileage_km": 3694,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-051",
+     "full_name": "Соколов Андрей Павлович",
+     "trips": 17,
+     "mileage_km": 4086,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-052",
+     "full_name": "Николаев Юрий Дмитриевич",
+     "trips": 9,
+     "mileage_km": 2263,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-053",
+     "full_name": "Алексеев Денис Владимирович",
+     "trips": 9,
+     "mileage_km": 2206,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-054",
+     "full_name": "Соловьёв Николай Петрович",
+     "trips": 4,
+     "mileage_km": 946,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-055",
+     "full_name": "Алексеев Павел Дмитриевич",
+     "trips": 11,
+     "mileage_km": 1685,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-056",
+     "full_name": "Козлова Екатерина Олеговна",
+     "trips": 8,
+     "mileage_km": 2003,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-057",
+     "full_name": "Андреев Николай Владимирович",
+     "trips": 8,
+     "mileage_km": 2394,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-058",
+     "full_name": "Попов Игорь Викторович",
+     "trips": 2,
+     "mileage_km": 529,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-059",
+     "full_name": "Лебедев Роман Викторович",
+     "trips": 2,
+     "mileage_km": 592,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-060",
+     "full_name": "Фролов Александр Олегович",
+     "trips": 4,
+     "mileage_km": 897,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-061",
+     "full_name": "Морозов Сергей Иванович",
+     "trips": 2,
+     "mileage_km": 739,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-063",
+     "full_name": "Лебедев Алексей Дмитриевич",
+     "trips": 16,
+     "mileage_km": 4020,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-064",
+     "full_name": "Николаев Денис Викторович",
+     "trips": 3,
+     "mileage_km": 1013,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-065",
+     "full_name": "Кузнецов Николай Сергеевич",
+     "trips": 2,
+     "mileage_km": 740,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-066",
+     "full_name": "Фёдоров Пётр Дмитриевич",
+     "trips": 6,
+     "mileage_km": 1634,
+     "violations": 0
+    },
+    {
+     "driver_id": "D-067",
+     "full_name": "Борисов Денис Юрьевич",
+     "trips": 9,
+     "mileage_km": 1364,
+     "violations": 0
+    }
+   ]
+  },
+  {
+   "report": "violations",
+   "params": {
+    "from": "2025-04-01",
+    "to": "2025-06-30"
+   },
+   "rows": [
+    {
+     "type": "MAINTENANCE_OVERDUE",
+     "occurred_at": "2025-04-05T07:05:00",
+     "vehicle_id": "V-018",
+     "driver_id": "D-065",
+     "subject_type": "waybill",
+     "subject_id": "WB-002101",
+     "related_id": null,
+     "details": {
+      "service_odometer": 42709,
+      "odometer_end": 52780,
+      "km_since_service": 10071,
+      "service_interval_km": 10000
+     }
+    },
+    {
+     "type": "ODOMETER_GAP",
+     "occurred_at": "2025-04-15T08:05:00",
+     "vehicle_id": "V-039",
+     "driver_id": "D-021",
+     "subject_type": "waybill",
+     "subject_id": "WB-002323",
+     "related_id": "WB-002256",
+     "details": {
+      "expected": 341758,
+      "actual": 341683,
+      "delta": -75
+     }
+    },
+    {
+     "type": "ODOMETER_GAP",
+     "occurred_at": "2025-04-25T07:40:00",
+     "vehicle_id": "V-047",
+     "driver_id": "D-052",
+     "subject_type": "waybill",
+     "subject_id": "WB-002564",
+     "related_id": "WB-002520",
+     "details": {
+      "expected": 349446,
+      "actual": 349583,
+      "delta": 137
+     }
+    },
+    {
+     "type": "FUEL_OVERRUN",
+     "occurred_at": "2025-05-01T00:00:00",
+     "vehicle_id": "V-047",
+     "driver_id": null,
+     "subject_type": "vehicle_month",
+     "subject_id": "V-047",
+     "related_id": null,
+     "details": {
+      "year": 2025,
+      "month": 5,
+      "mileage_km": 3520,
+      "norm_liters": 813.12,
+      "actual_liters": 1008.89,
+      "deviation_pct": 24.1
+     }
+    },
+    {
+     "type": "ODOMETER_GAP",
+     "occurred_at": "2025-05-07T09:00:00",
+     "vehicle_id": "V-041",
+     "driver_id": "D-044",
+     "subject_type": "waybill",
+     "subject_id": "WB-002835",
+     "related_id": "WB-002791",
+     "details": {
+      "expected": 43898,
+      "actual": 43820,
+      "delta": -78
+     }
+    },
+    {
+     "type": "VEHICLE_IN_MAINTENANCE",
+     "occurred_at": "2025-05-14T08:10:00",
+     "vehicle_id": "V-019",
+     "driver_id": "D-006",
+     "subject_type": "waybill",
+     "subject_id": "WB-002976",
+     "related_id": "M-00063",
+     "details": {
+      "maintenance_type": "repair",
+      "started_at": "2025-05-08T09:00:00",
+      "finished_at": "2025-05-16T18:00:00"
+     }
+    },
+    {
+     "type": "ODOMETER_GAP",
+     "occurred_at": "2025-05-19T07:05:00",
+     "vehicle_id": "V-043",
+     "driver_id": "D-003",
+     "subject_type": "waybill",
+     "subject_id": "WB-003065",
+     "related_id": "WB-003043",
+     "details": {
+      "expected": 428361,
+      "actual": 428405,
+      "delta": 44
+     }
+    },
+    {
+     "type": "VEHICLE_IN_MAINTENANCE",
+     "occurred_at": "2025-05-21T06:25:00",
+     "vehicle_id": "V-046",
+     "driver_id": "D-051",
+     "subject_type": "waybill",
+     "subject_id": "WB-003114",
+     "related_id": "M-00071",
+     "details": {
+      "maintenance_type": "repair",
+      "started_at": "2025-05-19T09:00:00",
+      "finished_at": "2025-05-22T18:00:00"
+     }
+    },
+    {
+     "type": "VEHICLE_OVERLAP",
+     "occurred_at": "2025-05-31T18:55:00",
+     "vehicle_id": "V-011",
+     "driver_id": "D-042",
+     "subject_type": "waybill",
+     "subject_id": "WB-003371",
+     "related_id": "WB-003361",
+     "details": {
+      "related_departure_at": "2025-05-31T07:45:00",
+      "related_return_at": "2025-05-31T19:55:00"
+     }
+    },
+    {
+     "type": "MAINTENANCE_OVERDUE",
+     "occurred_at": "2025-06-11T05:50:00",
+     "vehicle_id": "V-011",
+     "driver_id": "D-007",
+     "subject_type": "waybill",
+     "subject_id": "WB-003568",
+     "related_id": null,
+     "details": {
+      "service_odometer": 201315,
+      "odometer_end": 221495,
+      "km_since_service": 20180,
+      "service_interval_km": 20000
+     }
+    },
+    {
+     "type": "VEHICLE_DECOMMISSIONED",
+     "occurred_at": "2025-06-18T05:45:00",
+     "vehicle_id": "V-048",
+     "driver_id": "D-034",
+     "subject_type": "waybill",
+     "subject_id": "WB-003713",
+     "related_id": null,
+     "details": {}
+    }
+   ]
+  }
+ ]
+}

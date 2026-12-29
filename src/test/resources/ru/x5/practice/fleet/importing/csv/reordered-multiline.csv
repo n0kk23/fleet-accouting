@@ -1,0 +1,5 @@
+﻿season,coefficient,fuel_type,extra
+"early, summer
+""warm""",1.00, diesel ,ignored
+
+winter,0.90,petrol,ignored

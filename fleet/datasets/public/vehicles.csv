@@ -1,0 +1,60 @@
+vehicle_id,plate,brand,model,type,year,fuel_type,base_consumption_l_100km,odometer_km,last_service_odometer_km,service_interval_km,license_category,status
+V-001,С818РО90,МАЗ,5440,truck,2013,diesel,34.8,402460,394642,15000,C,active
+V-002,К352КС99,ГАЗ,Соболь,car,2021,petrol,7.9,91830,84451,10000,B,active
+V-003,Е682МС150,МАЗ,5440,truck,2021,gas,33.3,209280,,20000,C,active
+V-004,Н526КМ99,Lada,Vesta,car,2012,petrol,8.8,136670,129407,10000,B,active
+V-005,Е647РТ50,ГАЗ,Соболь,car,2016,petrol,8.8,58920,56672,10000,B,active
+V-006,У244ХН150,Lada,Granta,car,2022,petrol,10.6,42300,34780,10000,B,active
+V-007,К619РЕ77,ЛиАЗ,5292,bus,2020,gas,21.5,408690,395257,20000,D,active
+V-901,,МАЗ,5440,truck,2013,diesel,34.8,402460,394642,15000,C,active
+V-905,К352КС99,МАЗ,5440,truck,2013,diesel,34.8,402460,394642,15000,C,active
+V-008,Х731СН150,Scania,R440,truck,2020,diesel,31.2,25220,18937,15000,C,active
+V-009,Т437ТТ777,МАЗ,5440,truck,2017,gas,29.3,181250,173315,15000,C,active
+V-010,К756ЕР90,ЛиАЗ,5292,bus,2014,gas,27.0,154950,143501,20000,D,active
+V-011,А951ТВ90,ПАЗ,320412,bus,2021,diesel,26.0,203780,201315,20000,D,active
+V-012,У055УО99,Kia,Rio,car,2021,petrol,8.4,73610,71532,10000,B,active
+V-013,У923УУ77,МАЗ,5440,truck,2017,diesel,25.3,123910,108372,20000,C,active
+V-014,Н427АВ150,ГАЗ,ГАЗель Next,bus,2013,diesel,28.1,365380,351780,20000,D,active
+V-015,Х375СА50,Volvo,FH 460,truck,2020,diesel,34.1,67930,56400,20000,C,active
+V-016,Р001ХТ150,МАЗ,5440,truck,2016,diesel,33.4,156040,,20000,C,active
+V-017,А174ХН99,Lada,Granta,car,2017,petrol,9.2,84780,80715,10000,B,active
+V-018,М028УР777,Renault,Logan,car,2019,petrol,10.9,45130,42709,10000,B,active
+V-019,Е121УМ150,КамАЗ,5490,truck,2015,diesel,25.7,237590,232483,15000,C,active
+V17,Х901АА77,МАЗ,5440,truck,2013,diesel,34.8,402460,394642,15000,C,active
+V-020,К046СВ150,ГАЗ,Соболь,car,2019,petrol,7.8,175330,171261,15000,B,active
+V-021,Н904ЕМ150,ПАЗ,320412,bus,2024,diesel,26.3,91220,,20000,D,active
+V-022,К157РТ99,КамАЗ,5490,truck,2014,gas,26.2,382120,,15000,C,active
+V-023,Н208УН50,Lada,Granta,car,2017,petrol,9.1,34290,,10000,B,active
+V-024,Т224МС50,ГАЗ,ГАЗель Next,bus,2016,diesel,23.1,191980,185123,20000,D,active
+V-025,У137ВУ50,Scania,R440,truck,2024,diesel,25.6,212800,206510,20000,C,active
+V-026,Р518ОР99,МАЗ,5440,truck,2022,diesel,26.5,316020,312172,15000,C,active
+V-027,В642УТ150,Kia,Rio,car,2013,petrol,9.2,96650,,10000,B,active
+V-028,У840МН50,Scania,R440,truck,2012,diesel,30.9,402370,389885,15000,C,active
+V-029,У136СХ99,КамАЗ,65115,truck,2017,diesel,36.5,333420,,15000,C,active
+V-030,В964РХ50,НефАЗ,5299,bus,2021,gas,29.7,122170,117741,20000,D,active
+V-903,Х903АА77,МАЗ,5440,truck,1985,diesel,34.8,402460,394642,15000,C,active
+V-902,Х902АА77,МАЗ,5440,van,2013,diesel,34.8,402460,394642,15000,C,active
+V-031,Н187ХС777,Scania,R440,truck,2014,diesel,30.2,95490,91480,15000,C,active
+V-032,У660АО77,Lada,Granta,car,2023,petrol,7.1,48700,,10000,B,active
+V-033,О487СЕ150,МАЗ,5440,truck,2016,diesel,27.1,240080,229863,15000,C,active
+V-034,Р450МС90,МАЗ,5440,truck,2015,diesel,36.5,206490,202014,15000,C,active
+V-035,Е995МА150,ГАЗ,Валдай,truck,2016,diesel,25.5,371280,,15000,C,active
+V-036,В275МУ150,Scania,R440,truck,2017,diesel,30.8,92820,,20000,C,active
+V-037,Е435УН99,ГАЗ,ГАЗель Next,bus,2021,diesel,25.7,273400,269971,20000,D,active
+V-904,Х904АА77,МАЗ,5440,truck,2013,diesel,34.8,100000,120000,15000,C,active
+V-038,Н868РК150,Lada,Granta,car,2022,petrol,10.7,151600,148067,15000,B,active
+V-039,А401ХН99,Volvo,FH 460,truck,2024,diesel,36.0,326530,,20000,C,active
+V-040,С214АС150,ГАЗ,Валдай,truck,2015,diesel,31.8,337940,321272,20000,C,active
+V-041,К070СМ150,Lada,Granta,car,2019,petrol,8.6,33780,26276,10000,B,active
+V-042,К136ОМ50,МАЗ,5440,truck,2018,diesel,37.6,396940,383221,20000,C,active
+V-043,Н593РО150,ГАЗ,Валдай,truck,2021,gas,37.8,406180,399384,20000,C,active
+V-044,О483УС90,КамАЗ,5490,truck,2012,diesel,30.3,220120,216371,15000,C,active
+V-045,А186АС99,ЛиАЗ,5292,bus,2013,diesel,20.6,106230,91995,20000,D,active
+V-046,С310НР150,МАЗ,5440,truck,2021,diesel,28.6,385050,377961,20000,C,active
+V-015,Х375СА50,Volvo,FH 460,truck,2020,diesel,34.1,67930,56400,20000,C,active
+V-047,Т307ЕО50,ПАЗ,320412,bus,2018,diesel,23.1,338230,326493,20000,D,active
+V-048,В486НЕ50,Skoda,Octavia,car,2017,gas,9.9,126570,120262,15000,B,decommissioned
+V-039,А401ХН99,Volvo,FH 460,truck,2024,diesel,36.0,326530,,20000,C,active
+V-049,Х145СВ77,КамАЗ,65115,truck,2013,diesel,32.8,338360,335527,20000,C,decommissioned
+V-050,Р186ОК77,Lada,Granta,car,2019,petrol,7.6,33420,29814,10000,B,active
+V-906,Х906АА77,МАЗ,5440,truck,2013,diesel,34.8,402460,394642,15000,C,active,extra

@@ -1,0 +1,4 @@
+fuel_type,season,coefficient
+diesel,summer
+"diesel"x,summer,1.00
+petrol,winter,0.90

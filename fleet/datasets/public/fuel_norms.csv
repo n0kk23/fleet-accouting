@@ -1,0 +1,10 @@
+fuel_type,season,coefficient
+diesel,winter,1.12
+petrol,winter,3.50
+diesel,summer,1.00
+petrol,winter,1.10
+petrol,summer,1.00
+petrol,summer,1.00
+gas,winter,1.15
+gas,summer,1.00
+diesel,autumn,1.05

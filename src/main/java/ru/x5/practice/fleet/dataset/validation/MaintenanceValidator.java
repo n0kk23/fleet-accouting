@@ -1,0 +1,68 @@
+package ru.x5.practice.fleet.dataset.validation;
+
+import static ru.x5.practice.fleet.dataset.validation.FieldValidation.require;
+
+import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+import org.springframework.stereotype.Component;
+import ru.x5.practice.fleet.dataset.Dataset;
+import ru.x5.practice.fleet.dataset.RecordLookup;
+
+@Component
+public final class MaintenanceValidator implements Dataset {
+    private record ServiceValues(int odometerKm, BigDecimal cost) {
+        private Map<String, String> normalize(Map<String, String> fields) {
+            var normalized = new HashMap<>(fields);
+            normalized.put("odometer_km", Integer.toString(odometerKm));
+            normalized.put("cost", cost.stripTrailingZeros().toPlainString());
+            return normalized;
+        }
+    }
+
+    private static final List<String> COLUMNS = List.of(
+            "maintenance_id", "vehicle_id", "type", "started_at", "finished_at",
+            "odometer_km", "cost", "description"
+    );
+
+    private static final Pattern MAINTENANCE_ID = Pattern.compile("M-[0-9]{5}");
+    private static final Set<String> TYPES = Set.of("scheduled", "repair");
+
+    @Override
+    public String id() {
+        return "maintenance";
+    }
+
+    @Override
+    public List<String> columns() {
+        return COLUMNS;
+    }
+
+    @Override
+    public Set<String> optionalFields() {
+        return Set.of("finished_at", "description");
+    }
+
+    @Override
+    public Map<String, String> validate(Map<String, String> fields, RecordLookup references) {
+        FieldValidation.format(fields, "maintenance_id", MAINTENANCE_ID);
+        var vehicleId = FieldValidation.format(fields, "vehicle_id", VehicleValidator.VEHICLE_ID_PATTERN);
+        require(TYPES.contains(fields.getOrDefault("type", "")), "type", "INVALID_VALUE");
+
+        var start = FieldValidation.timestamp(fields, "started_at");
+        if (!fields.getOrDefault("finished_at", "").isEmpty()) {
+            var finish = FieldValidation.timestamp(fields, "finished_at");
+            require(!finish.isBefore(start), "finished_at", "CROSS_FIELD_VIOLATION");
+        }
+
+        var odometer = FieldValidation.odometer(fields, "odometer_km");
+        var cost = FieldValidation.decimal(fields, "cost");
+        var service = new ServiceValues(odometer, cost);
+        require(references.exists(VehicleValidator.ID, vehicleId), "vehicle_id", "REFERENCE_NOT_FOUND");
+
+        return service.normalize(fields);
+    }
+}
