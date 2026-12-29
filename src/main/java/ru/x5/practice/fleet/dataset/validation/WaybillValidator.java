@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.RecordLookup;
@@ -25,8 +26,10 @@ public final class WaybillValidator implements Dataset {
         }
     }
 
+    private static final String WAYBILL_ID_FIELD = "waybill_id";
+
     private static final List<String> COLUMNS = List.of(
-            "waybill_id", "vehicle_id", "driver_id", "departure_at", "return_at",
+            WAYBILL_ID_FIELD, "vehicle_id", "driver_id", "departure_at", "return_at",
             "odometer_start", "odometer_end", "route_description"
     );
 
@@ -43,13 +46,28 @@ public final class WaybillValidator implements Dataset {
     }
 
     @Override
+    public String keyField() {
+        return WAYBILL_ID_FIELD;
+    }
+
+    @Override
+    public String recordKey(Map<String, String> fields) {
+        return fields.getOrDefault(keyField(), "");
+    }
+
+    @Override
+    public @Nullable String uniqueField() {
+        return null;
+    }
+
+    @Override
     public Set<String> optionalFields() {
         return Set.of("route_description");
     }
 
     @Override
     public Map<String, String> validate(Map<String, String> fields, RecordLookup references) {
-        FieldValidation.format(fields, "waybill_id", WAYBILL_ID);
+        FieldValidation.format(fields, WAYBILL_ID_FIELD, WAYBILL_ID);
         var vehicleId = FieldValidation.format(fields, "vehicle_id", VehicleValidator.VEHICLE_ID_PATTERN);
         var driverId = FieldValidation.format(fields, "driver_id", DriverValidator.DRIVER_ID_PATTERN);
 

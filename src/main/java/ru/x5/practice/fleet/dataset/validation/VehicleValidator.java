@@ -39,8 +39,10 @@ public final class VehicleValidator implements Dataset {
     public static final Pattern VEHICLE_ID_PATTERN = Pattern.compile("V-[0-9]{3}");
     public static final Set<String> FUEL_TYPES = Set.of("diesel", "petrol", "gas");
 
+    private static final String VEHICLE_ID_FIELD = "vehicle_id";
+
     private static final List<String> COLUMNS = List.of(
-            "vehicle_id", "plate", "brand", "model", "type", "year", "fuel_type",
+            VEHICLE_ID_FIELD, "plate", "brand", "model", "type", "year", "fuel_type",
             "base_consumption_l_100km", "odometer_km", "last_service_odometer_km",
             "service_interval_km", "license_category", "status"
     );
@@ -64,6 +66,16 @@ public final class VehicleValidator implements Dataset {
     }
 
     @Override
+    public String keyField() {
+        return VEHICLE_ID_FIELD;
+    }
+
+    @Override
+    public String recordKey(Map<String, String> fields) {
+        return fields.getOrDefault(keyField(), "");
+    }
+
+    @Override
     public String uniqueField() {
         return "plate";
     }
@@ -75,7 +87,7 @@ public final class VehicleValidator implements Dataset {
 
     @Override
     public Map<String, String> validate(Map<String, String> fields, RecordLookup references) {
-        FieldValidation.format(fields, "vehicle_id", VEHICLE_ID_PATTERN);
+        FieldValidation.format(fields, VEHICLE_ID_FIELD, VEHICLE_ID_PATTERN);
         FieldValidation.format(fields, "plate", PLATE);
         require(TYPES.contains(fields.getOrDefault("type", "")), "type", "INVALID_VALUE");
 

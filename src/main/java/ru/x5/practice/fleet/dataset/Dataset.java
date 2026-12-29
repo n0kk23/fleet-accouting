@@ -11,21 +11,13 @@ public interface Dataset {
 
     List<String> columns();
 
-    default String keyField() {
-        return columns().getFirst();
-    }
+    String keyField();
 
-    default String recordKey(Map<String, String> fields) {
-        return fields.getOrDefault(keyField(), "");
-    }
+    String recordKey(Map<String, String> fields);
 
-    default @Nullable String uniqueField() {
-        return null;
-    }
+    @Nullable String uniqueField();
 
-    default Set<String> optionalFields() {
-        return Set.of();
-    }
+    Set<String> optionalFields();
 
     Map<String, String> validate(Map<String, String> fields, RecordLookup references);
 }

@@ -17,8 +17,10 @@ public final class DriverValidator implements Dataset {
     public static final Pattern DRIVER_ID_PATTERN = Pattern.compile("D-[0-9]{3}");
     public static final Set<String> LICENSE_CATEGORIES = Set.of("B", "C", "D");
 
+    private static final String DRIVER_ID_FIELD = "driver_id";
+
     private static final List<String> COLUMNS = List.of(
-            "driver_id", "full_name", "license_number", "license_categories",
+            DRIVER_ID_FIELD, "full_name", "license_number", "license_categories",
             "license_valid_until", "hired_at", "status"
     );
 
@@ -36,13 +38,28 @@ public final class DriverValidator implements Dataset {
     }
 
     @Override
+    public String keyField() {
+        return DRIVER_ID_FIELD;
+    }
+
+    @Override
+    public String recordKey(Map<String, String> fields) {
+        return fields.getOrDefault(keyField(), "");
+    }
+
+    @Override
     public String uniqueField() {
         return "license_number";
     }
 
     @Override
+    public Set<String> optionalFields() {
+        return Set.of();
+    }
+
+    @Override
     public Map<String, String> validate(Map<String, String> fields, RecordLookup references) {
-        FieldValidation.format(fields, "driver_id", DRIVER_ID_PATTERN);
+        FieldValidation.format(fields, DRIVER_ID_FIELD, DRIVER_ID_PATTERN);
         FieldValidation.format(fields, "license_number", LICENSE_NUMBER);
 
         var categoryField = "license_categories";

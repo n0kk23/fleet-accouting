@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.RecordLookup;
@@ -23,8 +24,10 @@ public final class MaintenanceValidator implements Dataset {
         }
     }
 
+    private static final String MAINTENANCE_ID_FIELD = "maintenance_id";
+
     private static final List<String> COLUMNS = List.of(
-            "maintenance_id", "vehicle_id", "type", "started_at", "finished_at",
+            MAINTENANCE_ID_FIELD, "vehicle_id", "type", "started_at", "finished_at",
             "odometer_km", "cost", "description"
     );
 
@@ -42,13 +45,28 @@ public final class MaintenanceValidator implements Dataset {
     }
 
     @Override
+    public String keyField() {
+        return MAINTENANCE_ID_FIELD;
+    }
+
+    @Override
+    public String recordKey(Map<String, String> fields) {
+        return fields.getOrDefault(keyField(), "");
+    }
+
+    @Override
+    public @Nullable String uniqueField() {
+        return null;
+    }
+
+    @Override
     public Set<String> optionalFields() {
         return Set.of("finished_at", "description");
     }
 
     @Override
     public Map<String, String> validate(Map<String, String> fields, RecordLookup references) {
-        FieldValidation.format(fields, "maintenance_id", MAINTENANCE_ID);
+        FieldValidation.format(fields, MAINTENANCE_ID_FIELD, MAINTENANCE_ID);
         var vehicleId = FieldValidation.format(fields, "vehicle_id", VehicleValidator.VEHICLE_ID_PATTERN);
         require(TYPES.contains(fields.getOrDefault("type", "")), "type", "INVALID_VALUE");
 
