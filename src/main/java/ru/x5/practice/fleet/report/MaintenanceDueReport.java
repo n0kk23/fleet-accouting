@@ -1,6 +1,5 @@
 package ru.x5.practice.fleet.report;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
@@ -19,18 +18,6 @@ import ru.x5.practice.fleet.persistence.FleetRepository;
 @Service
 public final class MaintenanceDueReport {
 
-    public record Row(
-            @JsonProperty("vehicle_id") String vehicleId,
-            String plate,
-            @JsonProperty("current_odometer_km") int currentOdometerKm,
-            @JsonProperty("service_odometer_km") int serviceOdometerKm,
-            @JsonProperty("last_service_at") @Nullable String lastServiceAt,
-            @JsonProperty("service_interval_km") int serviceIntervalKm,
-            @JsonProperty("km_since_service") int kmSinceService,
-            @JsonProperty("km_remaining") int kmRemaining,
-            String status
-    ) {}
-
     private static final int DUE_SOON_DIVISOR = 10;
     private static final Comparator<Waybill> BY_RETURN = Comparator.comparing(Waybill::returnAt)
             .thenComparing(Waybill::waybillId);
@@ -41,7 +28,7 @@ public final class MaintenanceDueReport {
         this.repository = repository;
     }
 
-    public List<Row> find(LocalDate asOf) {
+    public List<MaintenanceDueRow> find(LocalDate asOf) {
         var data = ReportData.from(repository.readDatasets(
                 Set.of(VehicleValidator.ID, WaybillValidator.ID, MaintenanceValidator.ID)
         ));
@@ -61,11 +48,12 @@ public final class MaintenanceDueReport {
 
                     return row(vehicle, lastTrips.get(vehicle.vehicleId()), lastService);
                 })
-                .sorted(Comparator.comparingInt(Row::kmRemaining).thenComparing(Row::vehicleId))
+                .sorted(Comparator.comparingInt(MaintenanceDueRow::kmRemaining)
+                        .thenComparing(MaintenanceDueRow::vehicleId))
                 .toList();
     }
 
-    private Row row(Vehicle vehicle, @Nullable Waybill lastTrip, @Nullable Maintenance lastService) {
+    private MaintenanceDueRow row(Vehicle vehicle, @Nullable Waybill lastTrip, @Nullable Maintenance lastService) {
         var serviceOdometer = vehicle.lastServiceOdometerKm();
         var serviceKm = serviceOdometer == null ? vehicle.odometerKm() : serviceOdometer;
         if (lastService != null) {
@@ -83,7 +71,7 @@ public final class MaintenanceDueReport {
             status = "due_soon";
         }
 
-        return new Row(
+        return new MaintenanceDueRow(
                 vehicle.vehicleId(),
                 vehicle.plate(),
                 currentKm,
