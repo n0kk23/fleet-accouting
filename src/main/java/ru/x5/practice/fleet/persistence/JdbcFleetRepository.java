@@ -3,10 +3,11 @@ package ru.x5.practice.fleet.persistence;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
@@ -15,6 +16,9 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.DatasetRegistry;
 import ru.x5.practice.fleet.dataset.DateRange;
@@ -36,17 +40,23 @@ public class JdbcFleetRepository implements FleetRepository {
     private final NamedParameterJdbcTemplate batchJdbc;
     private final ObjectMapper json;
     private final DatasetRegistry datasets;
+    private final TransactionTemplate pageTransaction;
 
     public JdbcFleetRepository(
             JdbcClient jdbc,
             NamedParameterJdbcTemplate batchJdbc,
             ObjectMapper json,
-            DatasetRegistry datasets
+            DatasetRegistry datasets,
+            PlatformTransactionManager transactionManager
     ) {
         this.jdbc = jdbc;
         this.batchJdbc = batchJdbc;
         this.json = json;
         this.datasets = datasets;
+        this.pageTransaction = new TransactionTemplate(transactionManager);
+        pageTransaction.setReadOnly(true);
+        pageTransaction.setIsolationLevel(TransactionDefinition.ISOLATION_REPEATABLE_READ);
+        pageTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
     @Override
@@ -58,25 +68,25 @@ public class JdbcFleetRepository implements FleetRepository {
             long offset,
             Function<Map<String, String>, T> mapper
     ) {
-        var conditions = new StringBuilder("dataset = :dataset");
+        var conditions = new StringJoiner(" AND ").add("dataset = :dataset");
         var params = new MapSqlParameterSource("dataset", dataset)
                 .addValue("limit", limit)
                 .addValue("offset", offset);
 
         if (!filters.isEmpty()) {
-            conditions.append("\n      AND payload @> CAST(:filters AS jsonb)");
+            conditions.add("payload @> CAST(:filters AS jsonb)");
             params.addValue("filters", json.writeValueAsString(filters));
         }
 
         var from = dates.from();
         if (from != null) {
-            conditions.append("\n      AND left(payload->>'departure_at', 10) >= :fromDate");
+            conditions.add("left(payload->>'departure_at', 10) >= :fromDate");
             params.addValue("fromDate", from.toString());
         }
 
         var to = dates.to();
         if (to != null) {
-            conditions.append("\n      AND left(payload->>'departure_at', 10) <= :toDate");
+            conditions.add("left(payload->>'departure_at', 10) <= :toDate");
             params.addValue("toDate", to.toString());
         }
 
@@ -84,42 +94,27 @@ public class JdbcFleetRepository implements FleetRepository {
                 ? "payload->>'departure_at', record_key"
                 : "record_key";
 
-        return jdbc.sql("""
-                WITH matching AS NOT MATERIALIZED (
-                    SELECT record_key, payload
+        return Objects.requireNonNull(pageTransaction.execute(status -> {
+            var total = jdbc.sql("""
+                    SELECT count(*)
                     FROM fleet_records
                     WHERE %s
-                ),
-                totals AS (
-                    SELECT count(*) AS total
-                    FROM matching
-                ),
-                selected AS (
-                    SELECT record_key, payload
-                    FROM matching
+                    """.formatted(conditions))
+                    .paramSource(params)
+                    .query(Long.class)
+                    .single();
+            var items = jdbc.sql("""
+                    SELECT payload
+                    FROM fleet_records
+                    WHERE %s
                     ORDER BY %s
                     LIMIT :limit OFFSET :offset
-                )
-                SELECT totals.total, selected.payload
-                FROM totals
-                LEFT JOIN selected ON TRUE
-                ORDER BY %s
-                """.formatted(conditions, order, order))
-                .paramSource(params)
-                .query(result -> {
-                    result.next();
-                    var total = result.getLong("total");
-                    var items = new ArrayList<T>();
-
-                    do {
-                        var payload = result.getString("payload");
-                        if (payload != null) {
-                            items.add(mapper.apply(json.readValue(payload, FIELD_MAP)));
-                        }
-                    } while (result.next());
-
-                    return new Page<>(items, total, limit, offset);
-                });
+                    """.formatted(conditions, order))
+                    .paramSource(params)
+                    .query((result, row) -> mapper.apply(json.readValue(result.getString("payload"), FIELD_MAP)))
+                    .list();
+            return new Page<>(items, total, limit, offset);
+        }));
     }
 
     @Override

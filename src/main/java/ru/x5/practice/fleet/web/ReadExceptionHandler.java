@@ -10,7 +10,7 @@ import ru.x5.practice.fleet.report.exception.UnknownViolationTypeException;
 import ru.x5.practice.fleet.web.dto.ApiErrorResponse;
 import ru.x5.practice.fleet.web.error.InvalidParameterException;
 
-@RestControllerAdvice(assignableTypes = {CatalogController.class, ViolationReportController.class})
+@RestControllerAdvice(assignableTypes = {CatalogController.class, ReportController.class})
 public final class ReadExceptionHandler {
 
     @ExceptionHandler(InvalidParameterException.class)
