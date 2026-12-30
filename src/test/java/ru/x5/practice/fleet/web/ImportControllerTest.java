@@ -20,7 +20,7 @@ import ru.x5.practice.fleet.dataset.DatasetRegistry;
 import ru.x5.practice.fleet.dataset.validation.VehicleValidator;
 import ru.x5.practice.fleet.importing.ImportService;
 
-public class ImportControllerTest {
+public final class ImportControllerTest {
 
     @Test
     public void requiresAMultipartFile() throws Exception {

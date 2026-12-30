@@ -1,6 +1,6 @@
 package ru.x5.practice.fleet.dataset.validation;
 
-import static ru.x5.practice.fleet.dataset.validation.FieldValidation.require;
+import static ru.x5.practice.fleet.utils.FieldValidation.require;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -12,9 +12,12 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.RecordLookup;
+import ru.x5.practice.fleet.utils.FieldValidation;
 
 @Component
 public final class FuelRecordValidator implements Dataset {
+
+    public static final String ID = "fuel_records";
 
     private record FuelPurchase(BigDecimal liters, BigDecimal pricePerLiter) {
         private Map<String, String> normalize(Map<String, String> fields) {
@@ -36,7 +39,7 @@ public final class FuelRecordValidator implements Dataset {
 
     @Override
     public String id() {
-        return "fuel_records";
+        return ID;
     }
 
     @Override

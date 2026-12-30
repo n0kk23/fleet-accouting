@@ -1,4 +1,4 @@
-package ru.x5.practice.fleet.dataset.validation;
+package ru.x5.practice.fleet.utils;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -13,7 +13,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import ru.x5.practice.fleet.dataset.error.RowValidationException;
 
-public class FieldValidationTest {
+public final class FieldValidationTest {
 
     @Test
     public void acceptsLeapDayAndPreservesTimestampSeconds() {

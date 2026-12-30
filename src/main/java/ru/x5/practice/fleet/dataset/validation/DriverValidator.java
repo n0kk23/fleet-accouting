@@ -1,6 +1,6 @@
 package ru.x5.practice.fleet.dataset.validation;
 
-import static ru.x5.practice.fleet.dataset.validation.FieldValidation.require;
+import static ru.x5.practice.fleet.utils.FieldValidation.require;
 
 import java.util.List;
 import java.util.Map;
@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.RecordLookup;
+import ru.x5.practice.fleet.utils.FieldValidation;
 
 @Component
 public final class DriverValidator implements Dataset {
@@ -16,6 +17,7 @@ public final class DriverValidator implements Dataset {
     public static final String ID = "drivers";
     public static final Pattern DRIVER_ID_PATTERN = Pattern.compile("D-[0-9]{3}");
     public static final Set<String> LICENSE_CATEGORIES = Set.of("B", "C", "D");
+    public static final Set<String> STATUSES = Set.of("active", "dismissed");
 
     private static final String DRIVER_ID_FIELD = "driver_id";
 
@@ -25,7 +27,6 @@ public final class DriverValidator implements Dataset {
     );
 
     private static final Pattern LICENSE_NUMBER = Pattern.compile("[0-9]{2} [0-9]{2} [0-9]{6}");
-    private static final Set<String> STATUSES = Set.of("active", "dismissed");
 
     @Override
     public String id() {

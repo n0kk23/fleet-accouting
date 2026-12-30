@@ -1,36 +1,15 @@
-package ru.x5.practice.fleet.dataset.validation;
+package ru.x5.practice.fleet.utils;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
-import java.time.temporal.ChronoField;
-import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 import ru.x5.practice.fleet.dataset.error.RowValidationException;
 
 public final class FieldValidation {
 
-    private static final Pattern INTEGER = Pattern.compile("[0-9]+");
-    private static final Pattern DECIMAL = Pattern.compile("[0-9]+(?:\\.[0-9]+)?");
-
-    private static final DateTimeFormatter DATE = new DateTimeFormatterBuilder()
-            .appendValue(ChronoField.YEAR, 4)
-            .appendPattern("-MM-dd")
-            .toFormatter(Locale.ROOT)
-            .withResolverStyle(ResolverStyle.STRICT);
-    private static final DateTimeFormatter TIMESTAMP = new DateTimeFormatterBuilder()
-            .append(DATE)
-            .appendPattern("'T'HH:mm:ss")
-            .toFormatter(Locale.ROOT)
-            .withResolverStyle(ResolverStyle.STRICT);
-
     private static final int MAX_ODOMETER_KM = 2_000_000;
-    private static final int MAX_DECIMAL_LENGTH = 32;
 
     private FieldValidation() {}
 
@@ -41,11 +20,12 @@ public final class FieldValidation {
     }
 
     public static int integer(Map<String, String> fields, String field) {
-        var value = format(fields, field, INTEGER);
         try {
-            return Integer.parseInt(value);
+            return ValueParser.nonNegativeInt(fields.getOrDefault(field, ""));
         } catch (NumberFormatException exception) {
             throw new RowValidationException(field, "INVALID_VALUE");
+        } catch (IllegalArgumentException exception) {
+            throw new RowValidationException(field, "INVALID_FORMAT");
         }
     }
 
@@ -56,9 +36,13 @@ public final class FieldValidation {
     }
 
     public static BigDecimal decimal(Map<String, String> fields, String field) {
-        var value = format(fields, field, DECIMAL);
-        require(value.length() <= MAX_DECIMAL_LENGTH, field, "INVALID_VALUE");
-        return new BigDecimal(value);
+        try {
+            return ValueParser.decimal(fields.getOrDefault(field, ""));
+        } catch (NumberFormatException exception) {
+            throw new RowValidationException(field, "INVALID_VALUE");
+        } catch (IllegalArgumentException exception) {
+            throw new RowValidationException(field, "INVALID_FORMAT");
+        }
     }
 
     public static BigDecimal positiveDecimal(Map<String, String> fields, String field) {
@@ -69,7 +53,7 @@ public final class FieldValidation {
 
     public static void date(Map<String, String> fields, String field) {
         try {
-            LocalDate.parse(fields.getOrDefault(field, ""), DATE);
+            ValueParser.date(fields.getOrDefault(field, ""));
         } catch (DateTimeParseException exception) {
             throw new RowValidationException(field, "INVALID_FORMAT");
         }
@@ -77,7 +61,7 @@ public final class FieldValidation {
 
     public static LocalDateTime timestamp(Map<String, String> fields, String field) {
         try {
-            return LocalDateTime.parse(fields.getOrDefault(field, ""), TIMESTAMP);
+            return ValueParser.timestamp(fields.getOrDefault(field, ""));
         } catch (DateTimeParseException exception) {
             throw new RowValidationException(field, "INVALID_FORMAT");
         }

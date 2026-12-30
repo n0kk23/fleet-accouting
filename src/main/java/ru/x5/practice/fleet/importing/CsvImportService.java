@@ -1,6 +1,6 @@
 package ru.x5.practice.fleet.importing;
 
-import static ru.x5.practice.fleet.dataset.validation.FieldValidation.require;
+import static ru.x5.practice.fleet.utils.FieldValidation.require;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -20,7 +20,7 @@ import ru.x5.practice.fleet.persistence.FleetRecord;
 import ru.x5.practice.fleet.persistence.FleetRepository;
 
 @Service
-public class CsvImportService implements ImportService {
+public final class CsvImportService implements ImportService {
 
     private static final int BATCH_SIZE = 500;
 

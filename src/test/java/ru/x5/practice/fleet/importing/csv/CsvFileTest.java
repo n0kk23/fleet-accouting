@@ -15,7 +15,7 @@ import ru.x5.practice.fleet.importing.error.EmptyImportFileException;
 import ru.x5.practice.fleet.importing.error.InvalidImportEncodingException;
 import ru.x5.practice.fleet.importing.error.MissingImportColumnsException;
 
-public class CsvFileTest {
+public final class CsvFileTest {
 
     @Test
     public void mapsReorderedColumnsAndCountsPhysicalLinesAcrossQuotedFields() throws IOException {

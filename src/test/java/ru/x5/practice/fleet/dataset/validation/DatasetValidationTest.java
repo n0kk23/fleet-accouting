@@ -11,7 +11,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import ru.x5.practice.fleet.dataset.RecordLookup;
 import ru.x5.practice.fleet.dataset.error.RowValidationException;
 
-public class DatasetValidationTest {
+public final class DatasetValidationTest {
 
     private static final RecordLookup VEHICLE_ONLY = (dataset, id) ->
             VehicleValidator.ID.equals(dataset) && "V-001".equals(id);

@@ -14,7 +14,7 @@ import ru.x5.practice.fleet.dataset.validation.FuelNormValidator;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
 @Transactional
-public class CsvImportServiceTest {
+public final class CsvImportServiceTest {
 
     @Autowired
     private ImportService service;

@@ -1,4 +1,4 @@
-package ru.x5.practice.fleet.web;
+package ru.x5.practice.fleet.web.dto;
 
 
 public record ApiErrorResponse(Error error) {

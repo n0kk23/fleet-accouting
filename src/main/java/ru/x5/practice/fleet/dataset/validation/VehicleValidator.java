@@ -1,6 +1,6 @@
 package ru.x5.practice.fleet.dataset.validation;
 
-import static ru.x5.practice.fleet.dataset.validation.FieldValidation.require;
+import static ru.x5.practice.fleet.utils.FieldValidation.require;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -12,6 +12,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.RecordLookup;
+import ru.x5.practice.fleet.utils.FieldValidation;
 
 @Component
 public final class VehicleValidator implements Dataset {
@@ -38,6 +39,8 @@ public final class VehicleValidator implements Dataset {
     public static final String ID = "vehicles";
     public static final Pattern VEHICLE_ID_PATTERN = Pattern.compile("V-[0-9]{3}");
     public static final Set<String> FUEL_TYPES = Set.of("diesel", "petrol", "gas");
+    public static final Set<String> TYPES = Set.of("truck", "car", "bus");
+    public static final Set<String> STATUSES = Set.of("active", "decommissioned");
 
     private static final String VEHICLE_ID_FIELD = "vehicle_id";
 
@@ -49,8 +52,6 @@ public final class VehicleValidator implements Dataset {
 
     private static final Pattern PLATE =
             Pattern.compile("[АВЕКМНОРСТУХ][0-9]{3}[АВЕКМНОРСТУХ]{2}[0-9]{2,3}");
-    private static final Set<String> TYPES = Set.of("truck", "car", "bus");
-    private static final Set<String> STATUSES = Set.of("active", "decommissioned");
 
     private static final int MIN_YEAR = 1990;
     private static final int MAX_YEAR = 2100;

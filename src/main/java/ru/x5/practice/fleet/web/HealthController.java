@@ -19,10 +19,5 @@ public class HealthController {
         return new Health("ok", repository.counts());
     }
 
-    public record Health(String status, Map<String, Long> records) {
-
-        public Health {
-            records = Map.copyOf(records);
-        }
-    }
+    public record Health(String status, Map<String, Long> records) {}
 }

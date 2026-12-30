@@ -1,6 +1,6 @@
 package ru.x5.practice.fleet.dataset.validation;
 
-import static ru.x5.practice.fleet.dataset.validation.FieldValidation.require;
+import static ru.x5.practice.fleet.utils.FieldValidation.require;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -11,9 +11,12 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.RecordLookup;
+import ru.x5.practice.fleet.utils.FieldValidation;
 
 @Component
 public final class FuelNormValidator implements Dataset {
+
+    public static final String ID = "fuel_norms";
 
     private static final String FUEL_TYPE_FIELD = "fuel_type";
 
@@ -25,7 +28,7 @@ public final class FuelNormValidator implements Dataset {
 
     @Override
     public String id() {
-        return "fuel_norms";
+        return ID;
     }
 
     @Override
@@ -55,7 +58,11 @@ public final class FuelNormValidator implements Dataset {
 
     @Override
     public Map<String, String> validate(Map<String, String> fields, RecordLookup references) {
-        require(VehicleValidator.FUEL_TYPES.contains(fields.getOrDefault(FUEL_TYPE_FIELD, "")), FUEL_TYPE_FIELD, "INVALID_VALUE");
+        require(
+                VehicleValidator.FUEL_TYPES.contains(fields.getOrDefault(FUEL_TYPE_FIELD, "")),
+                FUEL_TYPE_FIELD,
+                "INVALID_VALUE"
+        );
         require(SEASONS.contains(fields.getOrDefault("season", "")), "season", "INVALID_VALUE");
 
         var coefficient = FieldValidation.positiveDecimal(fields, "coefficient");

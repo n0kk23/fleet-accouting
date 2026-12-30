@@ -13,7 +13,7 @@ import org.springframework.http.HttpStatus;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureTestRestTemplate
-public class HealthTest {
+public final class HealthTest {
 
     @Autowired
     private TestRestTemplate client;

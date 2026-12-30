@@ -10,9 +10,10 @@ import org.springframework.web.multipart.MultipartFile;
 import ru.x5.practice.fleet.importing.ImportResult;
 import ru.x5.practice.fleet.importing.ImportService;
 import ru.x5.practice.fleet.importing.error.ImportFileRequiredException;
+import ru.x5.practice.fleet.web.dto.ImportTarget;
 
 @RestController
-public class ImportController {
+public final class ImportController {
 
     private final ImportService service;
 

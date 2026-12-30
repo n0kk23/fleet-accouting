@@ -1,6 +1,6 @@
 package ru.x5.practice.fleet.dataset.validation;
 
-import static ru.x5.practice.fleet.dataset.validation.FieldValidation.require;
+import static ru.x5.practice.fleet.utils.FieldValidation.require;
 
 import java.util.HashMap;
 import java.util.List;
@@ -11,9 +11,13 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import ru.x5.practice.fleet.dataset.Dataset;
 import ru.x5.practice.fleet.dataset.RecordLookup;
+import ru.x5.practice.fleet.utils.FieldValidation;
 
 @Component
 public final class WaybillValidator implements Dataset {
+
+    public static final String ID = "waybills";
+
     private record TripMileage(int start, int end) {
         private TripMileage {
             require(end >= start, "odometer_end", "CROSS_FIELD_VIOLATION");
@@ -37,7 +41,7 @@ public final class WaybillValidator implements Dataset {
 
     @Override
     public String id() {
-        return "waybills";
+        return ID;
     }
 
     @Override
