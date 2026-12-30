@@ -13,9 +13,12 @@ repositories {
     mavenCentral()
 }
 
+// jOOQ 3.20 is the last open-source line that supports Java 21.
+extra["jooq.version"] = "3.20.21"
+
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
-    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+    implementation("org.springframework.boot:spring-boot-starter-jooq")
     implementation("org.springframework.boot:spring-boot-jackson2")
     implementation("org.postgresql:postgresql")
     implementation("org.xerial:sqlite-jdbc:3.53.4.0")

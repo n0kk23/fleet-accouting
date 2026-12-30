@@ -1,60 +1,67 @@
-# Стартовый шаблон сервиса на Java
+# Сервис учёта автопарка
 
-Каркас бэкенда для кейса: Spring Boot, PostgreSQL, тесты, запуск одной командой. Скачайте шаблон,
-создайте из него свой репозиторий на GitHub и пишите решение здесь.
+REST API для импорта данных автопарка, просмотра транспорта, водителей и путевых листов, а также формирования отчётов по топливу, загрузке транспорта, техобслуживанию и нарушениям. Сервис написан на Java 21 и Spring Boot. Данные хранятся в PostgreSQL, запросы выполняются через jOOQ.
 
-## Как платформа запускает решение
+## Запуск
 
-Так же, как вы можете запустить его у себя, только без Docker:
+С Docker Compose приложение и PostgreSQL запускаются одной командой из корня репозитория.
 
-- язык платформа узнаёт по файлу `build.gradle.kts` в корне репозитория — это Java; Kotlin
-  платформа не проверяет, поэтому папки `src/main/kotlin` в репозитории быть не должно;
-- сервис собирает установленный на платформе Gradle 9 командой `gradle bootJar`; `gradlew` и
-  папка `gradle/wrapper` на проверке не используются;
-- сервис стартует командой `java -Xmx512m -jar` на единственном jar из `build/libs` и слушает порт 8000;
-- базу PostgreSQL поднимает сама платформа, её адрес — в переменной `DATABASE_URL`;
-- для своих файлов (например, SQLite) есть папка из переменной `DATA_DIR`;
-- проверка начинается, когда сервис ответит на `GET /health`, — на это есть 60 секунд;
-- сети на проверке нет, а плагины и библиотеки — только те, что в `build.gradle.kts` этого
-  шаблона, и только этих версий: свои зависимости платформа не скачивает.
+```sh
+docker compose up --build
+```
 
-Поэтому не меняйте версии плагинов и библиотек в `build.gradle.kts` и не добавляйте новые. Не
-подключайте и toolchain (`java { toolchain { … } }`): без сети Gradle не сможет скачать JDK.
+API доступен на `http://localhost:8000`. Проверить работу сервиса и посмотреть количество записей в каждом наборе можно через `GET /health`.
 
-## Запуск у себя
+```sh
+curl -fsS http://localhost:8000/health
+```
 
-Одной командой, нужен Docker:
+Для запуска без Docker нужны JDK 21 и работающий PostgreSQL с созданной базой. Укажите свои реквизиты в `DATABASE_URL`. Таблица создаётся при старте, порт по умолчанию — `8000`, его можно изменить через `PORT`.
 
-    docker compose up --build
+```sh
+export DATABASE_URL=postgresql://app:app@localhost:5432/app
+./gradlew bootRun
+```
 
-Сервис будет на http://localhost:8000, проверка: http://localhost:8000/health.
+## Импорт CSV
 
-Без Docker — нужны JDK 21 и PostgreSQL; Gradle ставить не нужно, его скачает `gradlew`:
+`POST /import/{dataset}` принимает multipart-запрос с CSV-файлом в поле `file`. Ответ содержит количество принятых, отклонённых и пропущенных строк, а также ошибки с номерами строк.
 
-    export DATABASE_URL=postgresql://app:app@localhost:5432/app
-    ./gradlew bootRun
+Примеры CSV лежат в [fleet/datasets/public](fleet/datasets/public). Команды ниже загружают все шесть наборов в порядке, подходящем для пустой базы.
 
-В Windows вместо `./gradlew` — `gradlew.bat`. Адрес базы записывается так же, как для
-PostgreSQL: `postgresql://пользователь:пароль@хост:порт/база`, — JDBC-адрес шаблон соберёт сам.
+```sh
+for dataset in vehicles drivers fuel_norms waybills maintenance fuel_records; do
+  curl -fsS -F "file=@fleet/datasets/public/${dataset}.csv" \
+    "http://localhost:8000/import/${dataset}"
+  printf '\n'
+done
+```
 
-## Тесты
+## Каталоги
 
-Нужна запущенная база, адрес — в `DATABASE_URL`, как выше:
+| Эндпоинт | Что возвращает | Фильтры |
+| --- | --- | --- |
+| `GET /vehicles` | Список транспортных средств | `status`, `type`, `fuel_type` |
+| `GET /drivers` | Список водителей | `status` |
+| `GET /waybills` | Список путевых листов | `vehicle_id`, `driver_id`, `from`, `to` по дате выезда |
+| `GET /vehicles/{id}` | Транспортное средство по ID | |
+| `GET /drivers/{id}` | Водитель по ID | |
+| `GET /waybills/{id}` | Путевой лист по ID | |
 
-    ./gradlew test
+У списков есть пагинация через `limit` (от 1 до 1000, по умолчанию 100) и `offset` (по умолчанию 0). Даты передаются в формате `YYYY-MM-DD`. Границы периода включаются.
 
-Или `gradle test`, если Gradle 9 у вас уже установлен.
+## Отчёты
 
-## Что здесь лежит
+| Эндпоинт | Что возвращает | Параметры |
+| --- | --- | --- |
+| `GET /reports/fuel` | Фактический и нормативный расход топлива, отклонения | `year`, `month` |
+| `GET /reports/maintenance-due` | Статус ТО и пробег до следующего обслуживания на указанную дату | `as_of` в формате `YYYY-MM-DD` |
+| `GET /reports/utilization` | Дни на линии, в ремонте и в простое | `year`, `month` |
+| `GET /reports/drivers` | Рейсы, пробег и нарушения по водителям | `year`, `month` |
+| `GET /reports/violations` | Список выявленных нарушений | Необязательные `type`, `from`, `to` |
 
-| файл | зачем |
-|---|---|
-| `src/main/java/ru/x5/practice/fleet/Application.java` | точка входа Spring Boot |
-| `src/main/java/ru/x5/practice/fleet/web/HealthController.java` | `/health` |
-| `src/main/java/ru/x5/practice/fleet/config/DatabaseConfig.java` | подключение к базе по `DATABASE_URL` |
-| `src/main/resources/schema.sql` | схема PostgreSQL, которую Spring Boot инициализирует при запуске |
-| `src/main/resources/application.properties` | настройки Spring: порт из `PORT` |
-| `src/test/` | тесты; добавляйте свои |
-| `build.gradle.kts`, `settings.gradle.kts` | сборка: плагины, библиотеки и их версии |
-| `gradlew`, `gradlew.bat`, `gradle/wrapper/` | Gradle для запуска у себя; платформа их не использует |
-| `compose.yaml`, `Dockerfile` | запуск одной командой у себя; платформа их не запускает, но на этапе 8 проверяет, что они описывают сервис на порту 8000 и том для данных |
+Отчёты возвращают JSON по умолчанию. Для выгрузки в CSV добавьте `format=csv`.
+
+```sh
+curl -fsS 'http://localhost:8000/reports/fuel?year=2025&month=1&format=csv'
+```
